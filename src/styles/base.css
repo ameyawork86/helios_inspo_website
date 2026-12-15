@@ -1,0 +1,331 @@
+/* Helios design tokens (brand kit v0.1) + base. */
+:root {
+  --navy: #00334c;
+  --navy-800: #002a3f;
+  --navy-900: #001f2e;
+  --navy-950: #00131d;
+  --ink: #0b1f2a;
+  --slate: #5a6b74;
+  --slate-300: #9fb2bc;
+  --mist: #f6f7f5;
+  --mist-2: #eceee9;
+  --line: #e4e7e2;
+  --line-dark: rgba(255, 255, 255, 0.12);
+  --red: #c8372a;
+  --red-600: #a92c21;
+  --red-300: #f08a7f;
+  --amber: #f5a623;
+  --amber-200: #ffd28a;
+  --teal: #0e6e8c;
+  --teal-300: #7cc7de;
+  --white: #fff;
+  --on-navy: #d8e6ec;
+  --on-navy-mut: #9fb8c4;
+
+  /* Light grounds. Brand navy is kept for headlines and a few key cards; everything else
+     sits on these neutral, sage and dawn tints. */
+  --porcelain: #f6f7f5;
+  --sage: #eef3ef;
+  --sage-2: #dce7df;
+  --dawn: #fff5ee;
+  --dawn-2: #fde4d3;
+  --heading: var(--navy);
+
+  --sun: radial-gradient(circle at 50% 50%, #f5a623 0%, #e9822b 24%, #c8372a 46%, rgba(0, 51, 76, 0) 70%);
+
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+
+  --container: 1200px;
+  --gutter: max(5vw, 16px);
+  --header-h: 72px;
+  --section-y: clamp(72px, 10vw, 136px);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --shadow-sm: 0 1px 2px rgba(11, 31, 42, 0.06), 0 2px 8px rgba(11, 31, 42, 0.04);
+  --shadow-md: 0 8px 30px rgba(11, 31, 42, 0.08), 0 2px 6px rgba(11, 31, 42, 0.04);
+  --shadow-lg: 0 30px 80px rgba(0, 31, 46, 0.18), 0 8px 24px rgba(0, 31, 46, 0.08);
+
+  --font-display: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  min-width: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 24px);
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+body.no-scroll {
+  overflow: hidden;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--heading);
+}
+/* Navy cards and the footer: headings take the container's light text colour. */
+.on-dark,
+.footer,
+.featured-case,
+.metric,
+.callout,
+.masterbrand,
+.side-card--navy,
+.mini-cta--solbi {
+  --heading: currentColor;
+}
+.h-display {
+  font-size: clamp(40px, 6.4vw, 84px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.h2 {
+  font-size: clamp(30px, 3.6vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.028em;
+}
+.h3 {
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.h4 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.lead {
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.55;
+  color: var(--slate);
+  max-width: 60ch;
+}
+.on-dark .lead,
+.lead--light {
+  color: var(--on-navy);
+}
+.muted {
+  color: var(--slate);
+}
+.small {
+  font-size: 14px;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 13px/1 var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.on-dark .eyebrow {
+  color: var(--amber);
+}
+/* Page eyebrows: a quiet sentence-case label. The footer keeps its own treatment. */
+main .eyebrow {
+  gap: 8px;
+  font: 600 14px/1.3 var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--teal);
+}
+main .eyebrow::before {
+  display: none;
+}
+.text-gradient {
+  background: linear-gradient(100deg, #ffd28a 0%, #f5a623 30%, #ef6b3a 65%, #e0473a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.container--wide {
+  max-width: calc(1440px + 2 * var(--gutter));
+}
+.container--narrow {
+  max-width: calc(800px + 2 * var(--gutter));
+}
+.section {
+  padding-block: var(--section-y);
+  position: relative;
+}
+.section--tight {
+  padding-block: clamp(48px, 6vw, 88px);
+}
+.section--mist {
+  background: var(--mist);
+}
+.section--sage {
+  background: var(--sage);
+}
+.section--dawn {
+  background: var(--dawn);
+}
+.section--navy,
+.on-dark {
+  background: var(--navy-900);
+  color: var(--white);
+}
+.section--flush-top {
+  padding-top: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 200;
+  background: var(--amber);
+  color: var(--ink);
+  padding: 10px 16px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
