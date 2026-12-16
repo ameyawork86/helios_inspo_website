@@ -12,6 +12,8 @@ import { Faq } from "@/components/ui/Faq";
 import { Counter } from "@/components/motion/Counter";
 import { Stagger, StaggerItem, Reveal } from "@/components/motion/Reveal";
 import { Icon } from "@/components/ui/Icon";
+import { AnswerBlock } from "@/components/sections/AnswerBlock";
+import { ORG_ID, SITE, AREA_SERVED, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -23,12 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = getPage(slug);
   if (!p) return {};
-  return {
-    title: p.name,
-    description: p.lead,
-    alternates: { canonical: `/${p.slug}/` },
-    openGraph: { title: `${p.name} | Helios Solutions`, description: p.lead },
-  };
+  return pageMetadata(p.seo, `/${p.slug}/`);
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -39,19 +36,26 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const cases = getCases(p.caseStudies).slice(0, p.showSolBi ? 2 : 3);
   const articles = getArticles(p.articles);
   const isIndustry = p.kind === "industry";
+  const url = `${SITE.url}/${p.slug}/`;
   const serviceLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: p.name,
-    description: p.lead,
-    provider: { "@type": "Organization", name: "Helios Solutions" },
-    areaServed: "Europe",
+    "@id": `${url}#service`,
+    name: p.seo.title,
+    serviceType: p.name,
+    description: p.seo.description,
+    url,
+    provider: { "@id": ORG_ID },
+    areaServed: AREA_SERVED,
+    ...(isIndustry ? { audience: { "@type": "BusinessAudience", name: `${p.name} organisations` } } : {}),
+    subjectOf: cases.map((c) => ({ "@type": "Article", headline: c.headline, url: `${SITE.url}/casestudy/${c.slug}/` })),
   };
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }} />
       <PageHero
+        className={isIndustry ? "hero--industry" : "hero--service"}
         crumbs={[{ label: isIndustry ? "Industries" : "Services", href: isIndustry ? "/industries/" : "/services/" }, { label: p.name }]}
         eyebrow={p.name}
         title={p.title}
@@ -67,6 +71,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </>
         }
       />
+
+      <AnswerBlock q={p.answer.q} a={p.answer.a} />
 
       {p.stats && p.stats.length > 0 && (
         <section className="statbar">
@@ -109,7 +115,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <section className="section section--mist">
         <div className="container faq-layout">
-          <SectionHead eyebrow="FAQ" title="Questions buyers ask" intro="Plain answers from our engineers. Ask us anything else on a call." />
+          <SectionHead
+            eyebrow="FAQ"
+            title={`${p.name}: questions buyers ask`}
+            intro="Plain answers from Helios Solutions engineers. Ask us anything else on a call."
+          />
           <Faq items={p.faqs} />
         </div>
       </section>

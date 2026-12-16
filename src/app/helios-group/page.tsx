@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { AnswerBlock } from "@/components/sections/AnswerBlock";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { SpotlightGrid } from "@/components/motion/Spotlight";
@@ -9,26 +11,21 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { BrandMark } from "@/components/layout/Logo";
 import { brands } from "@/data/registry";
-import Link from "next/link";
+import { BrandLogo, hasBrandLogo } from "@/components/ui/BrandLogo";
 
-export const metadata: Metadata = {
-  title: "Helios Group: one group, five brands",
-  description: "How Helios Solutions, Marici, Nordic Helios, Helios Benelux and SOL BI fit together, and which brand is the right front door for you.",
-  alternates: { canonical: "/helios-group/" },
-};
+export const metadata: Metadata = pageMetadata(
+  {
+    title: "Helios Group: seven brands, one team",
+    description:
+      "The Helios Group: Helios Solutions in India, SwissHelios, Helios Benelux, Nordic Helios, Marici, SOL BI and SolWise. See how they fit and which brand suits you.",
+  },
+  "/helios-group/",
+);
 
 const STATS = [
   { value: "2006", label: "Helios Solutions founded in Vadodara, India" },
-  { value: "5", label: "brands, one design system and legal baseline" },
+  { value: "7", label: "brands, one design system and legal baseline" },
   { value: "200+", label: "people across the group" },
-];
-
-const DOORS = [
-  ["A European business", "Software, data or AI services", "Helios Solutions (this site)", "/connect-with-us/"],
-  ["A Nordic company", "A dedicated team led from the Nordics", "Nordic Helios", "https://nordichelios.com"],
-  ["A Dutch company", "A hybrid team with a local lead", "Helios Benelux", "https://heliosbenelux.nl"],
-  ["A US or global product company", "Remote-first engineering or a product studio", "Marici", "https://marici.io"],
-  ["A business or data leader", "Answers from your data, without a BI team", "SOL BI", "https://solbi.ai"],
 ];
 
 const BACKBONE = [
@@ -50,14 +47,15 @@ export default function GroupPage() {
   return (
     <>
       <PageHero
+        className="hero--company"
         crumbs={[{ label: "Company", href: "/about-us/" }, { label: "Helios Group" }]}
         eyebrow="Helios Group"
-        title="One group, five brands, one engineering backbone"
+        title="Helios Group: seven brands, one engineering backbone"
         highlight={["backbone"]}
-        lead="Helios Solutions is the group's flagship. Each sister brand serves a different buyer. Behind them sit shared engineering teams, one case-study library and one set of standards."
+        lead="Helios Solutions, founded in Vadodara, India, in 2006, is the group's flagship. Each sister brand serves a different buyer. Behind them sit shared engineering teams, one case-study library and one set of standards."
         actions={
           <>
-            <Button href="#front-door" size="lg" icon="arrowDown">
+            <Button href="#brands" size="lg" icon="arrowDown">
               Find the right brand
             </Button>
             <Button href="/connect-with-us/talk-to-experts/" variant="secondary" size="lg">
@@ -77,9 +75,14 @@ export default function GroupPage() {
         </div>
       </section>
 
-      <section className="section">
+      <AnswerBlock
+        q="What is the Helios Group?"
+        a="The Helios Group is a family of seven technology brands led by Helios Solutions, a software company founded in Vadodara, India, in 2006. SwissHelios serves Swiss SMEs, Helios Benelux the Dutch market, Nordic Helios the Nordics and Marici US buyers from Seattle. SOL BI and SolWise are the group's AI products."
+      />
+
+      <section className="section" id="brands">
         <div className="container">
-          <SectionHead eyebrow="How it fits together" title="A branded house" />
+          <SectionHead eyebrow="How it fits together" title="How do the Helios Group brands fit together?" />
           <Reveal className="masterbrand">
             <span className="masterbrand__mark">
               <BrandMark size={56} />
@@ -91,8 +94,8 @@ export default function GroupPage() {
             </span>
           </Reveal>
           <div className="masterbrand__links" aria-hidden="true">
-            {brands.map((b) => (
-              <span key={b.key} />
+            {[0, 1, 2].map((i) => (
+              <span key={i} />
             ))}
           </div>
           <SpotlightGrid className="brand-grid brand-grid--light">
@@ -102,7 +105,7 @@ export default function GroupPage() {
                   <span className="brand-card__role">
                     {b.role} · {b.domain}
                   </span>
-                  <span className="brand-card__name">{b.name}</span>
+                  <span className="brand-card__name">{hasBrandLogo(b.key) ? <BrandLogo brand={b} height={30} /> : b.name}</span>
                   <span className="brand-card__text">{b.text}</span>
                   <span className="brand-card__url">
                     Visit {b.domain} <Icon name="arrowUpRight" size={14} />
@@ -111,42 +114,6 @@ export default function GroupPage() {
               </Reveal>
             ))}
           </SpotlightGrid>
-        </div>
-      </section>
-
-      <section className="section section--mist" id="front-door">
-        <div className="container">
-          <SectionHead eyebrow="Which brand fits you" title="Find the right front door" />
-          <Reveal className="moves">
-            <table className="moves__table doors">
-              <thead>
-                <tr>
-                  <th scope="col">If you are…</th>
-                  <th scope="col">You need…</th>
-                  <th scope="col">Go to</th>
-                </tr>
-              </thead>
-              <tbody>
-                {DOORS.map(([who, need, go, href]) => (
-                  <tr key={who}>
-                    <td data-label="If you are…">{who}</td>
-                    <td data-label="You need…">{need}</td>
-                    <td data-label="Go to">
-                      {href.startsWith("http") ? (
-                        <a href={href} target="_blank" rel="noopener noreferrer" className="doors__go">
-                          {go} <Icon name="arrowUpRight" size={14} />
-                        </a>
-                      ) : (
-                        <Link href={href} className="doors__go">
-                          {go} <Icon name="arrowRight" size={14} />
-                        </Link>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Reveal>
         </div>
       </section>
 
@@ -169,7 +136,7 @@ export default function GroupPage() {
 
       <section className="section">
         <div className="container split-head">
-          <SectionHead eyebrow="Milestones" title="How the group grew" intro="From one engineering company in Vadodara to a group of five brands serving Europe and North America." />
+          <SectionHead eyebrow="Milestones" title="How did the Helios Group grow?" intro="From one engineering company founded in Vadodara in 2006 to a group of seven brands serving Europe and North America." />
           <Milestones items={GROUP_MILESTONES} />
         </div>
       </section>

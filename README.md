@@ -44,21 +44,45 @@ The footer keeps its original navy design and is not part of the light theme.
 
 ### Logo
 
-The brand files are in `public/brand/` and are referenced through `LOGO` in `src/components/layout/Logo.tsx`. All three are cut from the master logo, a 500 × 85 PNG:
+The brand files are in `public/brand/` and are referenced through `LOGO` in `src/components/layout/Logo.tsx`. All of them are built from the high-resolution master logo, a 9458 × 2151 PNG with white lettering:
 
 | File | Use |
 | --- | --- |
-| `helios-solutions-logo.png` | The complete logo with navy text. Used in the header and in structured data. |
-| `helios-solutions-logo-white.png` | The same logo with white text. Used in the footer. |
-| `helios-mark.png` | The round mark on its own. Used for the favicon, the masterbrand card and the CTA marquee. |
+| `helios-solutions-logo.png` | The complete logo with navy text, 1176 × 200. The lettering is recoloured to brand navy `#00334C`. Used in the header and in structured data. |
+| `helios-solutions-logo-white.png` | The same logo with white text, 1176 × 200. Used in the footer. |
+| `helios-mark.png` | The round mark on its own, 256 × 256. Used for the favicon, the masterbrand card and the CTA marquee. |
+| `apple-touch-icon.png` | The mark on white, 180 × 180, for iPhone and iPad home screens. |
 
-Before launch, replace these with an SVG or a 2× PNG from the brand kit. The 500px master is slightly soft on high-density screens.
+The lockups are sharp up to 5× the header size. An SVG from the brand kit would still be the ideal final format.
+
+### Sister-brand logos
+
+Marici, Nordic Helios, Helios Benelux and SOL BI show their logos wherever the brands are listed: the brand cards, the Helios Group table and menu, the About and Contact lists, the case-study library and the footer. SOL BI's logo also appears on its product card, the Services menu tile and the case-study promo. All of them go through `BrandLogo` in `src/components/ui/BrandLogo.tsx`. A brand without an entry there falls back to its accent dot and name.
+
+Each brand has two files in `public/brand/`: `<brand>-logo.png` for light backgrounds and `<brand>-logo-white.png` for navy ones. The files were supplied with white lettering, except SOL BI, which has dark lettering. The missing version was made by recolouring the lettering, to `#1F2328` for the dark copies and white for SOL BI's footer copy. The Helios Benelux file has its "Think Transform Thrive" tagline cropped off, because it is unreadable at list sizes.
+
+The supplied files are small (34 to 72px tall), so they are slightly soft on high-density screens. Replace them with larger PNGs or SVGs when the brand teams can provide them. Keep the same file names and update `w` and `h` in `BrandLogo.tsx`.
 
 ### Header
 
 The header is full width and transparent at the top of the page. After 24px of scroll it shrinks into a floating frosted pill. It stays visible to the end of the page.
 
 Write only the standard `backdrop-filter` in CSS. The build adds the `-webkit-` prefix. If both are written, the minifier drops the standard one and Chrome renders no blur.
+
+## SEO, AEO and GEO
+
+The copy follows `heliossolutions-co-SEO-AEO-GEO-content-audit.md` (crawl of the live site). The rules are built into the content model, so new content keeps to them:
+
+- **`seo` field** on every service, industry, case study, article and topic: `title` (41 characters or fewer; the layout adds " | Helios Solutions", 60 in total) and `description` (140 to 160 characters, names Helios Solutions). Static pages pass the same shape to `pageMetadata()` in `src/lib/seo.ts`, which also sets the canonical, Open Graph and Twitter tags.
+- **`answer` field** (services, industries, case studies): a question H2 and a self-contained 40 to 60-word answer, rendered by `AnswerBlock` under the hero. Home, About, Helios Group, Services, Industries and Case studies have one inline.
+- **FAQs:** 3 to 5 answers of 40 to 60 words. Every answer is in the HTML (collapsed ones are hidden, not removed) and in the `FAQPage` markup.
+- **One entity:** `organizationLd` in `src/lib/seo.ts` (`@id` `https://www.heliossolutions.co/#organization`) is on every page. Service, Article, BlogPosting and WebSite schema point to it.
+- **Facts:** use only the company fact sheet (founded 2006 in Vadodara by Jigar Shah, 200+ people, client teams in Switzerland, Sweden and the Netherlands). Write "Helios Solutions" in full, never a year count such as "20 years".
+- **Articles:** the first paragraph answers the title question within 60 words. Set `updated` only when the body really changes; it drives "Updated" on the page, `dateModified` and the sitemap.
+- **`/llms.txt`** is generated from the data at build time (`src/app/llms.txt/route.ts`).
+- The default share image is `public/og/helios-solutions.png` (1200 × 630).
+
+`// [CONFIRM]` comments in `src/data/*.ts` mark figures the audit asks for that Helios has not supplied yet: measured case-study results, partner tiers, team sizes and durations. Nothing was invented to fill them.
 
 ## Not wired up yet
 
@@ -80,7 +104,8 @@ The front end is complete. The services behind it do not exist yet:
 
 The wireframes flag these, or they are placeholders that need confirming:
 
-- **Company facts:** founded 2006, 200+ people, 12 countries served (the live pages say 9, 12 and 24), 400+ success stories, 10 industries, and the milestone years. Source: `src/data/company.ts` and the home page.
+- **Company facts:** founded 2006, 200+ people, 12 countries served (the live pages say 9, 12 and 24), 400+ projects delivered (the live site says "400 success stories", but only 17 case studies are published), and the milestone years. Source: `src/data/company.ts`, the home page and `organizationLd` in `src/lib/seo.ts`.
+- **SEO audit follow-ups:** every `// [CONFIRM]` comment in `src/data/*.ts`; real article authors with a bio and LinkedIn link (bylines are still practice teams); `sameAs` profiles in `src/lib/seo.ts` (taken from the live footer); the Vadodara address and phone in the footer as text, which the audit asks for but is left out because the footer design is frozen (the address is in the Organization schema).
 - **People:** the management team names and locations come from the live page. Founders are titled "Founder & partner" (titles to confirm). Everyone else has no title. There are no photos or bios yet; initials stand in for photos.
 - **Offices:** the Sweden and Netherlands addresses are not shown, and all phone numbers need checking. The Swiss address is the SwissHelios one.
 - **Careers:** the three roles are examples from the wireframe. Benefits wording needs checking against policy. The employee-quotes section was left out until quotes are given with consent.

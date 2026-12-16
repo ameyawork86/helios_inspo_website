@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -10,11 +11,14 @@ import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { getCases } from "@/lib/content";
 import type { Section } from "@/data/types";
 
-export const metadata: Metadata = {
-  title: "Partner with us",
-  description: "Agencies, consultancies and technology companies use Helios engineering teams to deliver more, under their own brand or ours.",
-  alternates: { canonical: "/partner-with-us/" },
-};
+export const metadata: Metadata = pageMetadata(
+  {
+    title: "Partner with us: white-label engineering",
+    description:
+      "Agencies, consultancies and tech firms partner with Helios Solutions for engineering teams in AI, web, mobile and cloud, under their own brand or ours.",
+  },
+  "/partner-with-us/",
+);
 
 const PROMISES = [
   { value: "White-label", label: "delivery under your brand" },
@@ -54,11 +58,12 @@ export default function PartnerPage() {
   return (
     <>
       <PageHero
+        className="hero--company"
         crumbs={[{ label: "Company", href: "/about-us/" }, { label: "Partner with us" }]}
         eyebrow="Partner with us"
         title="Grow your business with an engineering partner behind you"
         highlight={["partner"]}
-        lead="Agencies, consultancies and technology companies use our teams to deliver more, under their own brand or ours."
+        lead="Agencies, consultancies and technology companies use Helios Solutions engineering teams to deliver more, under their own brand or ours."
         actions={
           <>
             <Button href="#contact-form" size="lg" magnetic>

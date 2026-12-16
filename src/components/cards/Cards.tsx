@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Photo } from "../ui/Photo";
 import { Icon } from "../ui/Icon";
+import { BrandLogo } from "../ui/BrandLogo";
 import type { Article, CaseStudy } from "@/data/types";
 import { industryName, topicName, getAuthor } from "@/lib/content";
 import { formatDate, cn } from "@/lib/utils";
@@ -35,9 +36,7 @@ export function SolBiCard() {
   return (
     <a href="https://solbi.ai" target="_blank" rel="noopener noreferrer" className="case-card case-card--product">
       <span className="case-card__media case-card__media--product">
-        <span className="solbi-mark">
-          SOL <b>BI</b>
-        </span>
+        <BrandLogo brand={{ key: "solbi", name: "SOL BI" }} height={30} onDark />
         <span className="solbi-q">“Which region missed its margin target last quarter?”</span>
       </span>
       <span className="case-card__body">

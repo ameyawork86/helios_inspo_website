@@ -9,6 +9,7 @@ import { Icon } from "../ui/Icon";
 import { Newsletter } from "../forms/Newsletter";
 import { scrollToTarget } from "./SmoothScroll";
 import { brands } from "@/data/registry";
+import { BrandLogo, hasBrandLogo } from "@/components/ui/BrandLogo";
 
 const cols = [
   {
@@ -72,7 +73,6 @@ export function Footer() {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
   const sunY = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 170, 0]);
-  const sunScale = useTransform(scrollYProgress, [0, 1], [reduce ? 1 : 0.8, 1]);
   const glow = useTransform(scrollYProgress, [0, 1], [0.35, 1]);
   const year = new Date().getFullYear();
 
@@ -97,16 +97,13 @@ export function Footer() {
             </Button>
           </div>
         </div>
+        {/* The sun sits outside the ridge SVG: that SVG stretches to fill the band
+            (preserveAspectRatio="none"), which would squash a circle into an oval. Here it
+            keeps a fixed size and a true circle, and only rises into place on scroll. */}
+        <div className="horizon__sunbox" aria-hidden="true">
+          <motion.span className="horizon__sun" style={{ y: sunY }} />
+        </div>
         <svg className="horizon__svg" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <radialGradient id="footer-sun" cx="50%" cy="50%" r="50%">
-              <stop offset="0" stopColor="#FFD28A" />
-              <stop offset="0.35" stopColor="#F5A623" />
-              <stop offset="0.7" stopColor="#E9822B" />
-              <stop offset="1" stopColor="#C8372A" />
-            </radialGradient>
-          </defs>
-          <motion.circle cx="1060" cy="230" r="120" fill="url(#footer-sun)" style={{ y: sunY, scale: sunScale, transformOrigin: "1060px 230px" }} />
           {RIDGES.map((r) => (
             <Ridge key={r.fill} {...r} progress={scrollYProgress} reduce={reduce} />
           ))}
@@ -151,8 +148,14 @@ export function Footer() {
             {brands.map((b) => (
               <li key={b.key}>
                 <a href={b.url} target="_blank" rel="noopener noreferrer">
-                  <span className="brand-dot" style={{ background: b.accent }} />
-                  {b.name}
+                  {hasBrandLogo(b.key) ? (
+                    <BrandLogo brand={b} height={18} onDark />
+                  ) : (
+                    <>
+                      <span className="brand-dot" style={{ background: b.accent }} />
+                      {b.name}
+                    </>
+                  )}
                   <Icon name="arrowUpRight" size={14} />
                 </a>
               </li>

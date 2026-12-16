@@ -15,6 +15,7 @@ export function PageHero({
   children,
   size = "lg",
   highlight,
+  className,
 }: {
   crumbs?: Crumb[];
   eyebrow?: string;
@@ -25,10 +26,14 @@ export function PageHero({
   children?: ReactNode;
   size?: "lg" | "md" | "sm";
   highlight?: string[];
+  className?: string;
 }) {
+  const hasGradient = className?.split(/\s+/).some((name) =>
+    ["hero--case-studies", "hero--industry", "hero--service", "hero--insights", "hero--company", "hero--contact"].includes(name),
+  );
   return (
-    <section className={cn("hero hero--page", `hero--${size}`)}>
-      <HeroBackdrop variant={size === "sm" ? "compact" : "page"} />
+    <section className={cn("hero hero--page", `hero--${size}`, className)}>
+      {!hasGradient && <HeroBackdrop variant={size === "sm" ? "compact" : "page"} />}
       <div className={cn("container hero__inner", !!aside && "hero__inner--split")}>
         <div className="hero__copy">
           {crumbs && <Breadcrumbs items={crumbs} />}

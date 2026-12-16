@@ -19,6 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...allPages.map((p) => ({ url: u(`/${p.slug}/`), changeFrequency: "monthly" as const, priority: 0.9 })),
     ...caseStudies.map((c) => ({ url: u(`/casestudy/${c.slug}/`), changeFrequency: "yearly" as const, priority: 0.6 })),
     ...topics.map((t) => ({ url: u(`/blog/topic/${t.slug}/`), changeFrequency: "weekly" as const, priority: 0.6 })),
-    ...articles.map((a) => ({ url: u(`/blog/${a.slug}/`), lastModified: a.date, changeFrequency: "yearly" as const, priority: 0.5 })),
+    ...articles.map((a) => ({ url: u(`/blog/${a.slug}/`), lastModified: a.updated ?? a.date, changeFrequency: "yearly" as const, priority: 0.5 })),
   ];
 }

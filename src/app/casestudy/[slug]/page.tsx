@@ -11,9 +11,11 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { CaseCard } from "@/components/cards/Cards";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { PrintButton } from "@/components/ui/PrintButton";
-import { SITE } from "@/lib/utils";
+import { SITE, ORG_ID, WEBSITE_ID, pageMetadata } from "@/lib/seo";
+import { AnswerBlock } from "@/components/sections/AnswerBlock";
 import Link from "next/link";
 
 export const dynamicParams = false;
@@ -25,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const c = getCase(slug);
   if (!c) return {};
-  return { title: c.title, description: c.intro, alternates: { canonical: `/casestudy/${c.slug}/` } };
+  return pageMetadata(c.seo, `/casestudy/${c.slug}/`, { type: "article" });
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -33,19 +35,36 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const c = getCase(slug);
   if (!c) notFound();
   const similar = relatedCases(c);
+  const url = `${SITE.url}/casestudy/${c.slug}/`;
   const ld = {
     "@context": "https://schema.org",
     "@type": "Article",
+    "@id": `${url}#article`,
     headline: c.headline,
-    description: c.intro,
-    author: { "@type": "Organization", name: "Helios Solutions" },
-    publisher: { "@type": "Organization", name: "Helios Solutions", logo: { "@type": "ImageObject", url: `${SITE.url}/brand/helios-solutions-logo.png` } },
-    mainEntityOfPage: `${SITE.url}/casestudy/${c.slug}/`,
+    alternativeHeadline: c.title,
+    description: c.seo.description,
+    abstract: c.answer.a,
+    articleSection: "Case study",
+    genre: "Case study",
+    temporalCoverage: String(c.year),
+    keywords: [industryName(c.industry), c.tag, ...c.tech].join(", "),
+    about: [
+      { "@type": "Thing", name: industryName(c.industry) },
+      ...c.services.map((sv) => ({ "@type": "Service", name: serviceName(sv), url: `${SITE.url}/${sv}/` })),
+    ],
+    mentions: c.tech.map((t) => ({ "@type": "Thing", name: t })),
+    locationCreated: { "@type": "Place", name: "Vadodara, India" },
+    spatialCoverage: { "@type": "Place", name: c.region },
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntityOfPage: url,
+    inLanguage: "en-GB",
   };
 
   const blocks = [
     { id: "challenge", title: "The challenge", data: c.challenge },
-    { id: "solution", title: "What we built", data: c.solution },
+    { id: "solution", title: "What Helios Solutions built", data: c.solution },
     { id: "results", title: "The results", data: c.results },
   ];
 
@@ -80,6 +99,17 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <Photo image={c.image} alt={`${c.title}: project illustration`} w={1600} h={760} priority sizes="100vw" />
         </Reveal>
       </div>
+
+      <AnswerBlock
+        q={c.answer.q}
+        a={c.answer.a}
+        facts={[
+          { label: "Client", value: c.client },
+          { label: "Region", value: c.region },
+          { label: "Project year", value: String(c.year) },
+          { label: "Main technology", value: c.tech.slice(0, 3).join(", ") },
+        ]}
+      />
 
       <section className="section section--tight">
         <div className="container story__grid">
@@ -164,6 +194,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 </Button>
               </div>
               <a href="https://solbi.ai" target="_blank" rel="noopener noreferrer" className="mini-cta mini-cta--solbi">
+                <BrandLogo brand={{ key: "solbi", name: "SOL BI" }} height={20} onDark />
                 <span className="feature-mini__kicker">Helios Group product</span>
                 <span className="h4">Ask your data in plain language</span>
                 <span>SOL BI answers business questions without new dashboards.</span>
@@ -181,7 +212,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
       <section className="section section--mist">
         <div className="container">
-          <SectionHead eyebrow="Similar stories" title="More work like this" link={{ label: "All case studies", href: "/casestudy/" }} />
+          <SectionHead eyebrow="Similar stories" title="More work like this" link={{ label: "Browse all Helios Solutions case studies", href: "/casestudy/" }} />
           <Stagger className="card-grid card-grid--3">
             {similar.map((s) => (
               <StaggerItem key={s.slug}>

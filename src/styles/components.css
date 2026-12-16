@@ -204,16 +204,30 @@
   box-shadow: var(--shadow-md);
 }
 .pill-link__dot {
+  position: relative;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--amber);
   box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.2);
+}
+.pill-link__dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: rgba(245, 166, 35, 0.35);
   animation: pulse 2.4s infinite;
 }
 @keyframes pulse {
-  50% {
-    box-shadow: 0 0 0 7px rgba(245, 166, 35, 0);
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  50%,
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
   }
 }
 
@@ -523,16 +537,6 @@
   padding: 22px;
   background: radial-gradient(circle at 85% 120%, #3df49644, transparent 55%), linear-gradient(140deg, #062b3a, #0b4a5e);
   color: #fff;
-}
-.solbi-mark {
-  font: 800 30px var(--font-display);
-  letter-spacing: -0.02em;
-}
-.solbi-mark b {
-  background: linear-gradient(90deg, #3df496, #1b8ba5);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 .solbi-q {
   align-self: flex-start;
@@ -1415,4 +1419,31 @@ kbd {
 }
 .search__foot kbd {
   margin-right: 3px;
+}
+
+/* Sister-brand logos (BrandLogo): stand in for the dot + name in brand lists */
+.brand-logo {
+  display: block;
+  flex: none;
+  width: auto;
+  max-width: 100%;
+}
+.brand-card__name .brand-logo {
+  margin: 2px 0;
+}
+/* Logo rows in the menu and contact lists: a little air between the logo and the line under it */
+.mega__brands a > span:has(> .brand-logo) {
+  gap: 3px;
+}
+.side-card__brands a > span:has(> .brand-logo) {
+  gap: 4px;
+}
+.footer__group .brand-logo {
+  margin-block: 2px;
+}
+.library__list li:has(> .brand-logo) {
+  align-items: center;
+}
+.case-card__media--product .brand-logo {
+  align-self: flex-start;
 }

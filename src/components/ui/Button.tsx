@@ -25,6 +25,7 @@ type Props = {
 /**
  * Flex-hover button: a fill blooms from the point where the pointer enters, the label
  * rolls up to a duplicate, the icon slides through. Optional magnetic pull.
+ * Booking links keep the same hover animation without magnetic pull.
  */
 export function Button({
   children,
@@ -40,6 +41,8 @@ export function Button({
   external,
   ...aria
 }: Props) {
+  const isBookingLink = href?.split(/[?#]/)[0].replace(/\/$/, "") === "/connect-with-us/talk-to-experts";
+  const isMagnetic = magnetic && !isBookingLink;
   const setOrigin = (e: PointerEvent<HTMLElement>) => {
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();
@@ -47,7 +50,7 @@ export function Button({
     el.style.setProperty("--fy", `${e.clientY - r.top}px`);
   };
   const onMove = (e: PointerEvent<HTMLElement>) => {
-    if (!magnetic || e.pointerType !== "mouse") return;
+    if (!isMagnetic || e.pointerType !== "mouse") return;
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();
     const x = (e.clientX - r.left - r.width / 2) * 0.28;
@@ -56,7 +59,7 @@ export function Button({
   };
   const onLeave = (e: PointerEvent<HTMLElement>) => {
     setOrigin(e);
-    if (magnetic) e.currentTarget.style.transform = "";
+    if (isMagnetic) e.currentTarget.style.transform = "";
   };
 
   const inner: ReactNode = (
@@ -74,7 +77,7 @@ export function Button({
     </>
   );
 
-  const cls = cn("btn", `btn--${variant}`, `btn--${size}`, magnetic && "btn--magnetic", className);
+  const cls = cn("btn", `btn--${variant}`, `btn--${size}`, isMagnetic && "btn--magnetic", className);
   const handlers = { onPointerEnter: setOrigin, onPointerMove: onMove, onPointerLeave: onLeave };
 
   if (href) {

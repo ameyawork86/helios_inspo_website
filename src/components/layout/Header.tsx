@@ -10,6 +10,7 @@ import { Icon } from "../ui/Icon";
 import { Photo } from "../ui/Photo";
 import { SearchDialog, type SearchItem } from "./SearchDialog";
 import { serviceNav, serviceGroups, industryNav, moreIndustries, brands } from "@/data/registry";
+import { BrandLogo, hasBrandLogo } from "@/components/ui/BrandLogo";
 import { cn } from "@/lib/utils";
 
 type MenuKey = "services" | "industries" | "company";
@@ -30,7 +31,7 @@ const companyLinks = {
   who: [
     { href: "/about-us/", name: "About us", text: "Since 2006, engineers who explain plainly" },
     { href: "/management-team/", name: "Management team", text: "Founders, partners, leads" },
-    { href: "/helios-group/", name: "Helios Group", text: "Our five brands and how they relate", isNew: true },
+    { href: "/helios-group/", name: "Helios Group", text: "Our seven brands and how they relate", isNew: true },
   ],
   work: [
     { href: "/careers/", name: "Careers", text: "Open roles, internships" },
@@ -63,9 +64,13 @@ export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
   // floating frosted pill. It stays on screen all the way down the page.
   useEffect(() => {
     let ticking = false;
+    let last: boolean | null = null;
     const update = () => {
-      setScrolled(window.scrollY > 24);
       ticking = false;
+      const next = window.scrollY > 24;
+      if (next === last) return;
+      last = next;
+      setScrolled(next);
     };
     const onScroll = () => {
       if (!ticking) {
@@ -412,8 +417,9 @@ function ServicesMenu() {
         </Link>
         <a href="https://solbi.ai" target="_blank" rel="noopener noreferrer" className="feature-mini">
           <span className="feature-mini__kicker">Helios Group product</span>
+          <BrandLogo brand={{ key: "solbi", name: "SOL BI" }} height={18} onDark />
           <span className="feature-mini__title">
-            SOL BI: ask your data in plain language <Icon name="arrowUpRight" size={14} />
+            Ask your data in plain language <Icon name="arrowUpRight" size={14} />
           </span>
         </a>
         <Link href="/services/" className="mega__all">
@@ -479,9 +485,9 @@ function CompanyMenu() {
           {brands.map((b) => (
             <li key={b.key}>
               <a href={b.url} target="_blank" rel="noopener noreferrer">
-                <span className="brand-dot" style={{ background: b.accent }} />
+                {!hasBrandLogo(b.key) && <span className="brand-dot" style={{ background: b.accent }} />}
                 <span>
-                  <strong>{b.name}</strong>
+                  {hasBrandLogo(b.key) ? <BrandLogo brand={b} height={18} /> : <strong>{b.name}</strong>}
                   <em>{b.domain}</em>
                 </span>
                 <Icon name="arrowUpRight" size={14} />

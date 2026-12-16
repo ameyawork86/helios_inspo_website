@@ -1,7 +1,6 @@
 import { Marquee } from "../motion/Marquee";
 import { Button } from "../ui/Button";
 import { Reveal } from "../motion/Reveal";
-import { BrandMark } from "../layout/Logo";
 
 const ROW_A = ["LLM apps", "RAG over your data", "AI agents", "Power BI", "Data platforms", "IoT", "Cloud migration"];
 const ROW_B = ["Web apps", "Mobile apps", "E-commerce", "Legacy modernisation", "QA automation", "Dedicated teams", "IT strategy"];
@@ -21,7 +20,6 @@ export function CtaMarquee({
           {ROW_A.map((w) => (
             <span key={w} className="lane">
               {w}
-              <BrandMark size={34} className="lane__mark" />
             </span>
           ))}
         </Marquee>
@@ -29,7 +27,6 @@ export function CtaMarquee({
           {ROW_B.map((w) => (
             <span key={w} className="lane lane--outline">
               {w}
-              <BrandMark size={34} className="lane__mark" />
             </span>
           ))}
         </Marquee>

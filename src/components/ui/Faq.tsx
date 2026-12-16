@@ -1,12 +1,16 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { useState } from "react";
 import { Icon } from "./Icon";
 import type { Faq as FaqItem } from "@/data/types";
 import { cn } from "@/lib/utils";
 
-/** Accordion FAQ with FAQPage structured data. One item open at a time. */
+/**
+ * Accordion FAQ with FAQPage structured data. One item open at a time. Every answer is
+ * rendered into the HTML (collapsed ones are hidden, not removed), so search engines and
+ * AI tools can read the same text the FAQPage markup declares.
+ */
 export function Faq({ items }: { items: FaqItem[] }) {
   const [open, setOpen] = useState<number | null>(0);
   const ld = {
@@ -29,22 +33,20 @@ export function Faq({ items }: { items: FaqItem[] }) {
                 </span>
               </button>
             </h3>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={`faq-${i}`}
-                  role="region"
-                  aria-labelledby={`faq-btn-${i}`}
-                  className="faq__a"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <p>{f.a}</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <motion.div
+              id={`faq-${i}`}
+              role="region"
+              aria-labelledby={`faq-btn-${i}`}
+              aria-hidden={!isOpen}
+              inert={!isOpen}
+              className="faq__a"
+              initial={false}
+              animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              style={{ overflow: "hidden" }}
+            >
+              <p>{f.a}</p>
+            </motion.div>
           </div>
         );
       })}

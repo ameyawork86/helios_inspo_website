@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import { articles } from "@/data/articles";
 import { getArticle, getAuthor, relatedArticles, topicName, getTopic, getPage } from "@/lib/content";
-import { HeroBackdrop } from "@/components/sections/HeroBackdrop";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/Reveal";
@@ -14,7 +13,8 @@ import { ArticleCard } from "@/components/cards/Cards";
 import { NewsletterBand } from "@/components/sections/NewsletterBand";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { formatDate, SITE } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
+import { SITE, ORG_ID, WEBSITE_ID, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -25,11 +25,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const a = getArticle(slug);
   if (!a) return {};
+  const base = pageMetadata(a.seo, `/blog/${a.slug}/`, { type: "article" });
   return {
-    title: a.title,
-    description: a.excerpt,
-    alternates: { canonical: `/blog/${a.slug}/` },
-    openGraph: { type: "article", title: a.title, description: a.excerpt, publishedTime: a.date },
+    ...base,
+    openGraph: { ...base.openGraph, type: "article", publishedTime: a.date, modifiedTime: a.updated ?? a.date, section: topicName(a.topic) },
   };
 }
 
@@ -44,12 +43,22 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const path = `/blog/${a.slug}/`;
   const ld = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
+    "@id": `${SITE.url}${path}#article`,
     headline: a.title,
-    description: a.excerpt,
+    description: a.seo.description,
+    abstract: a.takeaways.join(" "),
     datePublished: a.date,
-    author: { "@type": "Organization", name: author.name },
-    publisher: { "@type": "Organization", name: "Helios Solutions", url: SITE.url, logo: { "@type": "ImageObject", url: `${SITE.url}/brand/helios-solutions-logo.png` } },
+    dateModified: a.updated ?? a.date,
+    articleSection: topicName(a.topic),
+    wordCount: a.sections.reduce((n, s) => n + s.paragraphs.join(" ").split(/\s+/).length, 0),
+    inLanguage: "en-GB",
+    // Bylines are practice teams until named authors are confirmed (README).
+    author: { "@type": "Organization", name: author.name, description: author.bio, parentOrganization: { "@id": ORG_ID } },
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+    citation: a.sources.map((src) => ({ "@type": "CreativeWork", name: src.title, publisher: src.publisher, datePublished: src.year })),
+    ...(service ? { about: { "@type": "Service", name: service.name, url: `${SITE.url}/${service.slug}/` } } : {}),
     mainEntityOfPage: `${SITE.url}${path}`,
   };
 
@@ -58,7 +67,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <ReadingProgress />
       <section className="hero hero--page hero--story hero--article">
-        <HeroBackdrop variant="compact" />
         <div className="container hero__inner article-hero">
           <Breadcrumbs items={[{ label: "Insights", href: "/blog/" }, { label: topicName(a.topic), href: `/blog/topic/${a.topic}/` }, { label: a.title }]} />
           <Reveal y={10}>
@@ -74,7 +82,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <span>
               <strong>{author.name}</strong>
               <span>
-                <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.readMins} min read
+                <time dateTime={a.date}>{formatDate(a.date)}</time>
+                {a.updated && a.updated !== a.date && (
+                  <>
+                    {" "}
+                    · Updated <time dateTime={a.updated}>{formatDate(a.updated)}</time>
+                  </>
+                )}{" "}
+                · {a.readMins} min read
               </span>
             </span>
           </Reveal>

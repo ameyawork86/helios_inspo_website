@@ -137,17 +137,19 @@ export const articleIndex: { slug: string; title: string; topic: string }[] = [
 ];
 
 export const authors: Record<AuthorKey, { name: string; role: string; bio: string }> = {
-  "ai-practice": { name: "Helios AI practice", role: "Generative AI and ML engineers", bio: "Senior engineers who build LLM applications, RAG and AI agents for European clients, with governance built in." },
-  "data-practice": { name: "Helios data practice", role: "Data engineers and BI specialists", bio: "The team behind our data platforms, Power BI reporting and IoT analytics work." },
-  engineering: { name: "Helios engineering", role: "Software architects and leads", bio: "Architects and tech leads who design, build and run products across web, mobile and cloud." },
-  "cloud-practice": { name: "Helios cloud practice", role: "Cloud and DevOps engineers", bio: "Engineers who migrate, secure and run workloads on AWS and Azure, with EU data residency where needed." },
-  delivery: { name: "Helios delivery team", role: "Delivery managers and team leads", bio: "The people who set up and run dedicated teams for clients across Europe and North America." },
-  editorial: { name: "Helios editorial team", role: "Reviewed by a named engineer", bio: "Our editors work with engineers on every article. Each piece is reviewed by a subject expert before it is published." },
+  "ai-practice": { name: "Helios Solutions AI practice", role: "Generative AI and ML engineers", bio: "Senior engineers who build LLM applications, RAG and AI agents for European clients, with governance built in." },
+  "data-practice": { name: "Helios Solutions data practice", role: "Data engineers and BI specialists", bio: "The team behind our data platforms, Power BI reporting and IoT analytics work." },
+  engineering: { name: "Helios Solutions engineering", role: "Software architects and leads", bio: "Architects and tech leads who design, build and run products across web, mobile and cloud." },
+  "cloud-practice": { name: "Helios Solutions cloud practice", role: "Cloud and DevOps engineers", bio: "Engineers who migrate, secure and run workloads on AWS and Azure, with EU data residency where needed." },
+  delivery: { name: "Helios Solutions delivery team", role: "Delivery managers and team leads", bio: "The people who set up and run dedicated teams for clients across Europe and North America." },
+  editorial: { name: "Helios Solutions editorial team", role: "Reviewed by a named engineer", bio: "Our editors work with engineers on every article. Each piece is reviewed by a subject expert before it is published." },
 };
 
 export const brands = [
-  { key: "marici", name: "Marici", role: "Endorsed sister brand", url: "https://marici.io", domain: "marici.io", text: "Remote-first software development and product studio, based in Seattle. For US and global buyers.", accent: "#FF5433" },
-  { key: "nordic", name: "Nordic Helios", role: "Regional brand", url: "https://nordichelios.com", domain: "nordichelios.com", text: "Dedicated remote teams and tech consulting for Nordic companies. English and Finnish.", accent: "#0E6E8C" },
-  { key: "benelux", name: "Helios Benelux", role: "Regional brand", url: "https://heliosbenelux.nl", domain: "heliosbenelux.nl", text: "Hybrid IT teams for the Dutch market: a local lead and a dedicated team in India. Dutch and English.", accent: "#F5A623" },
-  { key: "solbi", name: "SOL BI", role: "Group product", url: "https://solbi.ai", domain: "solbi.ai", text: "Generative-AI business intelligence: ask your business data questions in plain language.", accent: "#1B8BA5" },
+  { key: "marici", name: "Marici", role: "Endorsed sister brand", url: "https://marici.io", domain: "marici.io", text: "Remote-first software development and product studio, based in Seattle. For US and global buyers.", accent: "#FF5433", contactNote: "US and global" },
+  { key: "nordic", name: "Nordic Helios", role: "Regional brand", url: "https://nordichelios.com", domain: "nordichelios.com", text: "Dedicated remote teams and tech consulting for Nordic companies. English and Finnish.", accent: "#0E6E8C", contactNote: "Nordic team" },
+  { key: "benelux", name: "Helios Benelux", role: "Regional brand", url: "https://heliosbenelux.nl", domain: "heliosbenelux.nl", text: "Hybrid IT teams for the Dutch market: a local lead and a dedicated team in India. Dutch and English.", accent: "#F5A623", contactNote: "Dutch team" },
+  { key: "swisshelios", name: "SwissHelios", role: "Regional brand", url: "https://swisshelios.com", domain: "swisshelios.com", text: "Swiss-led websites, online booking, CRM and AI integration for SMEs in Vaud and across Switzerland. English and French.", accent: "#E02018", contactNote: "Swiss SMEs" },
+  { key: "solbi", name: "SOL BI", role: "Group product", url: "https://solbi.ai", domain: "solbi.ai", text: "Generative-AI business intelligence: ask your business data questions in plain language.", accent: "#1B8BA5", contactNote: "BI product demo" },
+  { key: "solwise", name: "SolWise", role: "Group product", url: "https://solwise.ai", domain: "solwise.ai", text: "AI operations playbooks: every repetitive task in an industry mapped to an AI agent, starting with property management.", accent: "#B01838", contactNote: "AI operations playbooks" },
 ] as const;

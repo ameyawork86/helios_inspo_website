@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { PageHero } from "@/components/sections/PageHero";
 import { BookingFlow } from "@/components/forms/BookingFlow";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 
-export const metadata: Metadata = {
-  title: "Talk to experts: book 30 minutes with a senior engineer",
-  description: "No sales script. Bring a question, a project or a problem; leave with a clear next step.",
-  alternates: { canonical: "/connect-with-us/talk-to-experts/" },
-};
+export const metadata: Metadata = pageMetadata(
+  {
+    title: "Talk to experts: book a 30-minute call",
+    description:
+      "Book a 30-minute call with a Helios Solutions senior engineer. Bring a question, a project or a problem and leave with a clear next step. No sales script.",
+  },
+  "/connect-with-us/talk-to-experts/",
+);
 
 const EXPECT = [
   { title: "Before", text: "A calendar invite and a short note from your engineer." },
@@ -21,11 +25,12 @@ export default function BookingPage() {
   return (
     <>
       <PageHero
+        className="hero--contact"
         size="sm"
         crumbs={[{ label: "Contact", href: "/connect-with-us/" }, { label: "Talk to experts" }]}
         eyebrow="Talk to experts"
         title="Book 30 minutes with a senior engineer"
-        lead="No sales script. Bring a question, a project or a problem; leave with a clear next step."
+        lead="Book 30 minutes with a Helios Solutions senior engineer. No sales script: bring a question, a project or a problem and leave with a clear next step."
       />
       <section className="section section--tight">
         <div className="container">

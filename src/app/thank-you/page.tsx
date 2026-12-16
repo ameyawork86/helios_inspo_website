@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { HeroBackdrop } from "@/components/sections/HeroBackdrop";
 import { ThankYou } from "@/components/sections/ThankYou";
 
 export const metadata: Metadata = {
@@ -10,8 +9,7 @@ export const metadata: Metadata = {
 
 export default function ThankYouPage() {
   return (
-    <section className="hero hero--page hero--thanks">
-      <HeroBackdrop variant="page" />
+    <section className="hero hero--page hero--thanks hero--contact">
       <div className="container hero__inner">
         <Suspense fallback={<div className="thanks" />}>
           <ThankYou />

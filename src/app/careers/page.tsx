@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Photo } from "@/components/ui/Photo";
@@ -11,11 +12,14 @@ import { Button } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { SITE } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Careers",
-  description: "Join engineers, designers and testers working on AI, data and product projects for clients across Europe and North America.",
-  alternates: { canonical: "/careers/" },
-};
+export const metadata: Metadata = pageMetadata(
+  {
+    title: "Careers: software jobs in Vadodara",
+    description:
+      "Join Helios Solutions in Vadodara, India: engineers, designers and testers building AI, data and product software for clients in Europe and North America.",
+  },
+  "/careers/",
+);
 
 const ROLES: Role[] = [
   {
@@ -73,11 +77,12 @@ export default function CareersPage() {
   return (
     <>
       <PageHero
+        className="hero--company"
         crumbs={[{ label: "Company", href: "/about-us/" }, { label: "Careers" }]}
         eyebrow="Careers"
         title="Build software that matters, with people who care how it is built"
         highlight={["matters,"]}
-        lead="Join engineers, designers and testers working on AI, data and product projects for clients across Europe and North America."
+        lead="Join the engineers, designers and testers at Helios Solutions in Vadodara, India, working on AI, data and product projects for clients across Europe and North America."
         actions={
           <>
             <Button href="#roles" size="lg" icon="arrowDown" magnetic>

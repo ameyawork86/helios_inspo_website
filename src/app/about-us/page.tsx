@@ -6,23 +6,49 @@ import { Counter } from "@/components/motion/Counter";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { SpotlightGrid } from "@/components/motion/Spotlight";
 import { Milestones } from "@/components/sections/Milestones";
-import { PersonCard } from "@/components/cards/PersonCard";
 import { OfficeList } from "@/components/sections/OfficeList";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { people, milestones, companyStats } from "@/data/company";
+import { milestones, companyStats } from "@/data/company";
 import { brands } from "@/data/registry";
+import { BrandLogo, hasBrandLogo } from "@/components/ui/BrandLogo";
+import { AnswerBlock } from "@/components/sections/AnswerBlock";
+import { pageMetadata, ORG_ID, SITE } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About us",
-  description: "Founded in Vadodara, India in 2006, Helios Solutions builds software, data platforms and AI for businesses across Europe and North America.",
-  alternates: { canonical: "/about-us/" },
+export const metadata: Metadata = pageMetadata(
+  {
+    title: "About us: IT services company since 2006 | Helios Solutions",
+    absolute: true,
+    description:
+      "Helios Solutions was founded by Jigar Shah in Vadodara, India, in 2006. Today 200+ people build software and AI for clients in Europe and North America.",
+  },
+  "/about-us/",
+);
+
+const aboutLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": `${SITE.url}/about-us/#webpage`,
+  url: `${SITE.url}/about-us/`,
+  name: "About Helios Solutions",
+  about: { "@id": ORG_ID },
+  mainEntity: { "@id": ORG_ID },
+  inLanguage: "en-GB",
 };
 
 const PILLARS = [
-  { title: "What we do", text: "We help businesses use modern software, data and AI to work better." },
-  { title: "How we do it", text: "We think with you, design with you, and build in small steps you can see." },
-  { title: "Why clients stay", text: "Plain talk, senior people on every project, and teams that stay for years." },
+  {
+    title: "Who founded Helios Solutions?",
+    text: "Jigar Shah founded Helios Solutions in Vadodara, India, in 2006 as an IT consulting and outsourcing company. Clients in Switzerland and Germany followed from 2010, and today he leads the group with partners in Switzerland, the Netherlands and the United States.",
+  },
+  {
+    title: "How does Helios Solutions work with clients?",
+    text: "As a fixed-scope project, a dedicated team that works only for you, or a mix of both. A named lead owns delivery, engineering runs from Vadodara, and client leads in Switzerland, Sweden and the Netherlands work in your time zone.",
+  },
+  {
+    title: "Why do clients stay with Helios Solutions?",
+    text: "Senior people lead every project, estimates and trade-offs are stated plainly, and teams stay with a client for years. A named engineer approves every change before it reaches production.",
+  },
 ];
 
 const VALUES = [
@@ -33,15 +59,16 @@ const VALUES = [
 ];
 
 export default function AboutPage() {
-  const founders = people.filter((p) => p.team === "Founders & partners");
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutLd) }} />
       <PageHero
+        className="hero--company"
         crumbs={[{ label: "Company" }, { label: "About us" }]}
-        eyebrow="About Helios Solutions"
-        title="Engineers who explain plainly and deliver what they promise"
+        eyebrow="Since 2006"
+        title="About Helios Solutions: engineers who explain plainly"
         highlight={["plainly"]}
-        lead="Founded in Vadodara, India in 2006, we build software, data platforms and AI for businesses across Europe and North America, as the flagship of Helios Group."
+        lead="Helios Solutions is a software development company founded by Jigar Shah in Vadodara, India, in 2006. It builds software, data platforms and AI for businesses across Europe and North America, as the flagship of the Helios Group."
         actions={
           <>
             <Button href="/connect-with-us/talk-to-experts/" size="lg" magnetic>
@@ -71,6 +98,11 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <AnswerBlock
+        q="Who is Helios Solutions?"
+        a="Helios Solutions is an IT services and software development company, founded in 2006 in Vadodara, India. Its 200+ people design, build and run custom software, data platforms, IoT and generative AI for companies in Europe and North America, with client teams in Switzerland, Sweden and the Netherlands."
+      />
+
       <section className="section section--tight">
         <Stagger className="container pillars">
           {PILLARS.map((p, i) => (
@@ -84,7 +116,11 @@ export default function AboutPage() {
 
       <section className="section section--mist">
         <div className="container split-head">
-          <SectionHead eyebrow="Our story" title="From a small team in Vadodara to a group of five brands" />
+          <SectionHead
+            eyebrow="Our story"
+            title="How did Helios Solutions grow?"
+            intro="From a small team founded in Vadodara in 2006 to a group of seven brands: first clients in Switzerland and Germany by 2011, 100+ people by 2014, a partnership with Marici in Seattle in 2016, 200+ people and its first products by 2018, and Helios Benelux in 2022."
+          />
           <Milestones items={milestones} />
         </div>
       </section>
@@ -107,30 +143,25 @@ export default function AboutPage() {
       </section>
 
       <section className="section section--mist">
-        <div className="container">
-          <SectionHead eyebrow="Leadership" title="Founders and partners in four countries" link={{ label: "Meet the full team", href: "/management-team/" }} />
-          <SpotlightGrid className="people">
-            {founders.map((p) => (
-              <PersonCard key={p.name} p={p} />
-            ))}
-          </SpotlightGrid>
-        </div>
-      </section>
-
-      <section className="section">
         <div className="container about-group">
           <SectionHead
             eyebrow="Helios Group"
-            title="Part of a group of five brands"
-            intro="Marici, Nordic Helios, Helios Benelux and SOL BI share our engineering teams and standards."
+            title="What companies are in the Helios Group?"
+            intro="Helios Solutions (Vadodara, India) leads the group. Its sister brands are SwissHelios (Switzerland), Helios Benelux (Netherlands), Nordic Helios (the Nordics) and Marici (Seattle, US), and its products are SOL BI and SolWise. All of them share the same engineering teams and standards."
             link={{ label: "How our brands fit together", href: "/helios-group/" }}
           />
           <ul className="brand-pills">
             {brands.map((b) => (
               <li key={b.key}>
                 <a href={b.url} target="_blank" rel="noopener noreferrer" className="brand-pill" style={{ ["--accent" as string]: b.accent }}>
-                  <span className="brand-pill__dot" />
-                  {b.name}
+                  {hasBrandLogo(b.key) ? (
+                    <BrandLogo brand={b} height={22} />
+                  ) : (
+                    <>
+                      <span className="brand-pill__dot" />
+                      {b.name}
+                    </>
+                  )}
                   <Icon name="arrowUpRight" size={14} />
                 </a>
               </li>
@@ -139,9 +170,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section--mist">
+      <section className="section">
         <div className="container">
-          <SectionHead eyebrow="Offices" title="Where to find us" />
+          <SectionHead eyebrow="Offices" title="Helios Solutions offices and contacts" />
           <OfficeList />
         </div>
       </section>

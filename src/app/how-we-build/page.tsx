@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionRenderer } from "@/components/sections/SectionRenderer";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -11,11 +12,14 @@ import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { getArticles } from "@/lib/content";
 import type { Section, Faq as FaqItem } from "@/data/types";
 
-export const metadata: Metadata = {
-  title: "How we build: AI-native software engineering",
-  description: "AI tools write first drafts of code, tests and documentation. Senior engineers design, review and approve what ships. You see the work every sprint.",
-  alternates: { canonical: "/how-we-build/" },
-};
+export const metadata: Metadata = pageMetadata(
+  {
+    title: "AI-native software engineering process",
+    description:
+      "How Helios Solutions builds software: AI tools draft code, tests and docs, and senior engineers design, review and approve every change. See work every sprint.",
+  },
+  "/how-we-build/",
+);
 
 const STATS = [
   { value: "1", label: "senior engineer accountable for each team" },
@@ -87,11 +91,12 @@ export default function HowWeBuildPage() {
   return (
     <>
       <PageHero
+        className="hero--company"
         crumbs={[{ label: "How we build" }]}
         eyebrow="How we build"
         title="AI-native software engineering, with people accountable for every change"
         highlight={["accountable"]}
-        lead="AI tools write first drafts of code, tests and documentation. Senior engineers design, review and approve what ships. You see the work every sprint."
+        lead="At Helios Solutions, AI tools write first drafts of code, tests and documentation. Senior engineers design, review and approve what ships. You see the work every sprint."
         actions={
           <>
             <Button href="/connect-with-us/talk-to-experts/" magnetic size="lg">
@@ -120,7 +125,7 @@ export default function HowWeBuildPage() {
 
       <section className="section section--mist">
         <div className="container faq-layout">
-          <SectionHead eyebrow="FAQ" title="Questions buyers ask" intro="Plain answers from our engineers. Ask us anything else on a call." />
+          <SectionHead eyebrow="FAQ" title="How Helios Solutions builds: questions buyers ask" intro="Plain answers from Helios Solutions engineers. Ask us anything else on a call." />
           <Faq items={FAQS} />
         </div>
       </section>

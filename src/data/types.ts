@@ -32,6 +32,20 @@ export type Section =
 
 export type Faq = { q: string; a: string };
 
+/**
+ * Search metadata for one page (SEO). title is the <title> before the " | Helios Solutions"
+ * suffix: keep title + suffix at 60 characters or fewer (title itself 41 or fewer). If the
+ * full title needs the brand elsewhere, set absolute: true and title is used as written.
+ * description is the meta description: 140-160 characters, names Helios Solutions.
+ */
+export type Seo = { title: string; description: string; absolute?: boolean };
+
+/**
+ * Direct answer block (AEO/GEO): a question H2 and a self-contained 40-60 word answer
+ * that names Helios Solutions and states checkable facts. Rendered high on the page.
+ */
+export type Answer = { q: string; a: string };
+
 export type ServicePage = {
   slug: string; // URL segment, e.g. "generative-ai"
   kind: "service" | "industry";
@@ -41,6 +55,9 @@ export type ServicePage = {
   menuText: string;
   group: ServiceGroup | "industry";
   isNew?: boolean;
+  seo: Seo;
+  /** Question H2 + 40-60 word answer shown under the hero. */
+  answer: Answer;
   /** Hero */
   title: string; // H1, sentence case
   lead: string; // 1-2 sentences
@@ -89,6 +106,9 @@ export type CaseStudy = {
   title: string;
   /** Long H1 for the story page. */
   headline: string;
+  seo: Seo;
+  /** Question H2 + 40-60 word answer: who built what, for whom, with which result. */
+  answer: Answer;
   /** One-line card summary. */
   summary: string;
   /** 2-3 sentence intro under the H1. */
@@ -122,6 +142,7 @@ export type Topic = {
   name: string;
   short: string; // chip label
   intro: string; // 80-120 words
+  seo: Seo;
   service?: string; // related service slug
   related: string[]; // topic slugs
 };
@@ -134,6 +155,9 @@ export type Article = {
   topic: string; // topic slug
   extraTopics?: string[];
   date: string; // ISO yyyy-mm-dd
+  /** Last substantive update, ISO yyyy-mm-dd. Shown as "Updated" and used as dateModified. */
+  updated?: string;
+  seo: Seo;
   readMins: number;
   excerpt: string; // 1-2 sentences
   image: ImageKey;

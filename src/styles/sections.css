@@ -26,6 +26,27 @@
 .hero--sm .hero__inner {
   padding-bottom: clamp(48px, 6vw, 72px);
 }
+.hero--case-studies,
+.hero--industry,
+.hero--service,
+.hero--insights,
+.hero--article,
+.hero--company,
+.hero--contact,
+.hero--home {
+  background: linear-gradient(180deg, #fbe4df 0%, #fdebdc 30%, #fff3e9 60%, #fffbf7 80%, #fff 100%);
+  border-bottom: 0;
+}
+.hero--case-studies > .backdrop,
+.hero--industry > .backdrop,
+.hero--service > .backdrop,
+.hero--insights > .backdrop,
+.hero--article > .backdrop,
+.hero--company > .backdrop,
+.hero--contact > .backdrop,
+.hero--home > .backdrop {
+  display: none;
+}
 .hero__inner--split {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.8fr);
@@ -73,6 +94,72 @@
   color: var(--teal);
 }
 
+/* Home hero: copy left, orbital scene right */
+.hero-home__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.hero-home__copy {
+  min-width: 0;
+}
+.hero-home__visual {
+  min-width: 0;
+}
+/* The orb's box: fixed height, so the hero doesn't jump while three.js loads. */
+.hero-home__visual {
+  height: clamp(380px, 38vw, 520px);
+}
+.geo-orb.hero-orb {
+  cursor: grab;
+}
+.geo-orb.hero-orb:active {
+  cursor: grabbing;
+}
+@media (min-width: 961px) {
+  .geo-orb.hero-orb {
+    translate: 48px -64px;
+  }
+}
+@media (max-width: 960px) {
+  .hero-home__split {
+    grid-template-columns: 1fr;
+  }
+  .hero-home__visual {
+    height: clamp(280px, 70vw, 420px);
+  }
+}
+
+/* Geometric orb (components/ui/geometric-orb.tsx) */
+.geo-orb {
+  width: 100%;
+  height: 100%;
+}
+
+/* Orbital scene (components/ui/orbital-hero-section.tsx) */
+.orbital {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+.orbital__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.orbital__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
 /* Backdrop */
 .backdrop {
   --px: 0;
@@ -86,12 +173,16 @@
 .backdrop__blobs {
   position: absolute;
   inset: 0;
-  filter: blur(80px);
 }
+/* Soft edges come from the gradient itself: a blur() filter over this layer had to be
+   recomputed on every animation frame and was the hero's biggest GPU cost. */
 .blob {
   position: absolute;
   border-radius: 50%;
   opacity: 0.7;
+  background: radial-gradient(closest-side, var(--blob) 0%, var(--blob) 38%, color-mix(in srgb, var(--blob) 45%, transparent) 70%, transparent 100%);
+  scale: 1.35;
+  will-change: transform;
   transition: translate 1.2s var(--ease-out);
 }
 .blob--1 {
@@ -101,7 +192,7 @@
   max-height: 720px;
   left: -12%;
   top: -22%;
-  background: #d3e6db;
+  --blob: #d3e6db;
   translate: calc(var(--px) * 30px) calc(var(--py) * 20px);
   animation: drift1 18s ease-in-out infinite alternate;
 }
@@ -112,7 +203,7 @@
   max-height: 600px;
   right: -8%;
   top: 8%;
-  background: #ffd9c4;
+  --blob: #ffd9c4;
   opacity: 0.6;
   translate: calc(var(--px) * -40px) calc(var(--py) * 30px);
   animation: drift2 22s ease-in-out infinite alternate;
@@ -124,7 +215,7 @@
   max-height: 480px;
   left: 35%;
   bottom: -18%;
-  background: #ffe2a6;
+  --blob: #ffe2a6;
   opacity: 0.55;
   translate: calc(var(--px) * 25px) calc(var(--py) * -25px);
   animation: drift3 20s ease-in-out infinite alternate;
@@ -171,7 +262,7 @@
   translate: -50% 50%;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 214, 150, 0.85) 0%, rgba(245, 166, 35, 0.5) 18%, rgba(233, 130, 43, 0.24) 34%, rgba(200, 55, 42, 0.08) 52%, transparent 70%);
-  filter: blur(8px);
+  will-change: transform, opacity;
   animation: breathe 7s ease-in-out infinite;
 }
 @keyframes breathe {
@@ -346,6 +437,9 @@
 }
 
 /* ============================================================ Services stack */
+.services-home {
+  padding-bottom: 0;
+}
 .stack {
   position: relative;
   margin-bottom: 40px;
@@ -840,12 +934,9 @@
 }
 
 /* ============================================================ Brand cards */
-.group-band {
-  background: var(--sage);
-}
 .brand-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 @media (max-width: 1000px) {
@@ -935,10 +1026,6 @@
 .lane--outline {
   color: transparent;
   -webkit-text-stroke: 1px rgba(200, 55, 42, 0.28);
-}
-.lane__mark {
-  color: rgba(200, 55, 42, 0.35);
-  opacity: 0.6;
 }
 .cta-marquee__card {
   max-width: 760px;
@@ -1385,5 +1472,62 @@
 @keyframes shimmer {
   to {
     background-position: -200% 0;
+  }
+}
+
+/* ============================================================ Direct-answer block (AEO) */
+/* A question H2 with a 40-60 word answer, set as a quiet two-column band under the hero. */
+.answer {
+  padding-block: clamp(44px, 6vw, 80px);
+  border-bottom: 1px solid var(--line);
+}
+.answer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: start;
+}
+.answer__q {
+  max-width: 22ch;
+}
+.answer__body {
+  display: grid;
+  gap: 24px;
+}
+.answer__a {
+  margin: 0;
+  font-size: clamp(17px, 1.35vw, 19px);
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 62ch;
+}
+.answer__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.answer__fact {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px 0 0;
+}
+.answer__fact dt {
+  font-size: 13.5px;
+  color: var(--slate);
+}
+.answer__fact dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 15px;
+}
+@media (max-width: 860px) {
+  .answer__inner {
+    grid-template-columns: 1fr;
+  }
+  .answer__q {
+    max-width: none;
   }
 }

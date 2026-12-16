@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/sections/PageHero";
 import { BlogExplorer, type ArticleMeta } from "@/components/sections/BlogExplorer";
@@ -11,11 +12,14 @@ import { Icon } from "@/components/ui/Icon";
 import { sortedArticles, featuredArticle, topicName, topicsWithCounts, getAuthor } from "@/lib/content";
 import { formatDate, monthYear } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Insights",
-  description: "Practical guides and opinions on AI, data and software engineering from Helios Solutions engineers.",
-  alternates: { canonical: "/blog/" },
-};
+export const metadata: Metadata = pageMetadata(
+  {
+    title: "Insights on AI, data and software",
+    description:
+      "Practical guides on generative AI, data, cloud and software engineering from Helios Solutions engineers, with sources listed for every article we publish.",
+  },
+  "/blog/",
+);
 
 const CHIP_TOPICS = ["generative-ai", "agentic-ai", "ai-machine-learning", "ai-governance", "data-analytics-bi", "cloud-computing", "microsoft-dotnet", "software-architecture"];
 const HUB_TOPICS = ["generative-ai", "agentic-ai", "data-analytics-bi", "cloud-computing", "microsoft-dotnet", "outsourcing-dedicated-teams", "mobile-app-development", "ecommerce-development"];
@@ -42,11 +46,12 @@ export default function BlogPage() {
   return (
     <>
       <PageHero
+        className="hero--insights"
         size="sm"
         crumbs={[{ label: "Insights" }]}
         eyebrow="Insights"
         title="Insights on AI, data and software engineering"
-        lead="Practical guides and opinions from our engineers. Every article is reviewed by a named expert."
+        lead="Practical guides and opinions from Helios Solutions engineers on generative AI, data, cloud and software delivery. Every article lists its sources."
       >
         <Reveal delay={0.5} className="hero__chips">
           {CHIP_TOPICS.map((t) => (

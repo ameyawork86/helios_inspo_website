@@ -1,3 +1,5 @@
+import type { GlobeTestimonial } from "@/components/ui/testimonial-globe";
+
 // Company facts taken from the wireframe set. Every figure here is flagged [verify] in the
 // wireframes and must be checked against the group facts sheet before launch.
 
@@ -37,6 +39,82 @@ export const offices: Office[] = [
   { country: "Netherlands", label: "Helios Benelux", lines: [], phones: ["+31 65 180 8713"], email: "info@heliosbenelux.nl", tz: "Europe/Amsterdam" },
 ];
 
+
+
+/**
+ * Where the group works from, for the office globe on the home page. Ordered east to west
+ * so autoplay turns the globe the way it spins. Sweden and the Netherlands have no city
+ * on file (offices above list none; the brand sites show none), so their pins sit on the
+ * country / province and say so. [verify] before launch.
+ */
+export const groupOffices: GlobeTestimonial[] = [
+  {
+    id: "vadodara",
+    name: "Helios Solutions",
+    role: "Headquarters and delivery centre",
+    quote: "Where the group started in 2006. Engineering teams here design, build and run software, data and AI work for every brand.",
+    city: "Vadodara",
+    country: "IN",
+    lat: 22.31,
+    lng: 73.18,
+    image: "/brand/marks/helios.png",
+    imageFit: "logo",
+    tone: 1,
+  },
+  {
+    id: "sweden",
+    name: "Nordic Helios",
+    role: "Nordic team",
+    quote: "Dedicated remote teams and tech consulting for Nordic companies, with a local contact in Sweden. English and Finnish.",
+    city: "Sweden",
+    country: "SE",
+    lat: 59.33,
+    lng: 18.07,
+    image: "/brand/marks/nordic.png",
+    imageFit: "logo",
+    tone: 2,
+  },
+  {
+    id: "epalinges",
+    name: "Swiss Helios",
+    role: "Swiss office",
+    quote: "Client leads for Swiss companies, and home of SwissHelios: websites, online booking, CRM and AI integration for SMEs.",
+    city: "Épalinges",
+    country: "CH",
+    lat: 46.55,
+    lng: 6.68,
+    image: "/brand/marks/swisshelios.png",
+    imageFit: "logo",
+    tone: 3,
+  },
+  {
+    id: "netherlands",
+    name: "Helios Benelux",
+    role: "Joint venture, since 2022",
+    quote: "Hybrid IT teams for the Dutch market: a local lead in the Netherlands and a dedicated team in India. Dutch and English.",
+    city: "South Holland",
+    country: "NL",
+    lat: 52.02,
+    lng: 4.36,
+    image: "/brand/marks/benelux.png",
+    imageFit: "logo",
+    tone: 4,
+  },
+  {
+    id: "seattle",
+    name: "Marici",
+    role: "Endorsed sister brand",
+    quote: "Remote-first software development and product studio for US and global buyers, working from Seattle.",
+    city: "Seattle",
+    country: "US",
+    lat: 47.61,
+    lng: -122.33,
+    image: "/brand/marks/marici.png",
+    imageFit: "logo",
+    tone: 5,
+  },
+];
+
 export const milestones = [
   { year: "2006", text: "Jigar Shah founds Helios Solutions in Vadodara, India, as an IT consulting and outsourcing company." },
   { year: "2010–11", text: "A strong front-end and UX team; first clients in Switzerland and Germany; 50+ people." },
@@ -51,5 +129,5 @@ export const companyStats = [
   { value: "2006", label: "founded in Vadodara" },
   { value: "200+", label: "people across the group" },
   { value: "12", label: "countries served" },
-  { value: "400+", label: "client success stories" },
+  { value: "400+", label: "projects delivered" },
 ];

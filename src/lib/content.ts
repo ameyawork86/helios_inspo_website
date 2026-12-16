@@ -91,7 +91,7 @@ export function buildSearchIndex(): SearchItem[] {
     { title: "How we build", href: "/how-we-build/", type: "Page", text: "AI-native engineering process delivery" },
     { title: "About us", href: "/about-us/", type: "Page", text: "company story" },
     { title: "Management team", href: "/management-team/", type: "Page", text: "leadership founders" },
-    { title: "Helios Group", href: "/helios-group/", type: "Page", text: "brands Marici Nordic Benelux SOL BI" },
+    { title: "Helios Group", href: "/helios-group/", type: "Page", text: "brands Marici Nordic Benelux SwissHelios Switzerland SOL BI SolWise" },
     { title: "Careers", href: "/careers/", type: "Page", text: "jobs roles internship" },
     { title: "Partner with us", href: "/partner-with-us/", type: "Page", text: "partnership agency white-label" },
     { title: "Contact us", href: "/connect-with-us/", type: "Page", text: "form email offices" },

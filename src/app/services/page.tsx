@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { AnswerBlock } from "@/components/sections/AnswerBlock";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { HoverList } from "@/components/sections/HoverList";
@@ -7,22 +9,26 @@ import { Button } from "@/components/ui/Button";
 import { serviceGroups, serviceNav } from "@/data/registry";
 import { getPage } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description: "AI, data, software engineering, cloud and dedicated teams from Helios Solutions, for European businesses.",
-  alternates: { canonical: "/services/" },
-};
+export const metadata: Metadata = pageMetadata(
+  {
+    title: "Software, AI and data services",
+    description:
+      "17 services from Helios Solutions: generative AI, data and Power BI, IoT, web and mobile apps, legacy modernisation, cloud, QA and dedicated engineering teams.",
+  },
+  "/services/",
+);
 
 export default function ServicesPage() {
   return (
     <>
       <PageHero
+        className="hero--service"
         size="md"
         crumbs={[{ label: "Services" }]}
         eyebrow="Services"
         title="Everything you need to build, modernise and run software with AI"
         highlight={["AI"]}
-        lead="Seventeen services in four groups, delivered by senior engineers with AI built into how we work."
+        lead="Helios Solutions offers seventeen services in four groups, delivered by senior engineers from Vadodara, India, with AI built into how they work."
         actions={
           <>
             <Button href="/connect-with-us/talk-to-experts/" size="lg" magnetic>
@@ -34,6 +40,11 @@ export default function ServicesPage() {
           </>
         }
       />
+      <AnswerBlock
+        q="What services does Helios Solutions offer?"
+        a="Helios Solutions offers four service lines: AI and data (generative AI, machine learning, Power BI and IoT), building and modernising software (product engineering, web, mobile, e-commerce, enterprise, legacy modernisation, cloud and QA), consulting and dedicated teams, and Microsoft and Python development. Each service page lists its offers, case studies and buyer FAQs."
+      />
+
       {serviceGroups.map((g, gi) => {
         const rows = serviceNav
           .filter((s) => s.group === g.key)

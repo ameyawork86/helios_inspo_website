@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
+import { cancelFrame, frame } from "motion/react";
 
 declare global {
   interface Window {
@@ -25,12 +26,11 @@ export function SmoothScroll() {
       prevent: (node) => node.closest?.("[data-lenis-prevent]") != null,
     });
     window.__lenis = lenis;
-    let raf = 0;
-    const loop = (time: number) => {
-      lenis.raf(time);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
+    // Run Lenis inside Motion's frame loop, in the update step: the scroll position is set
+    // before Motion's scroll-linked styles are written, so the browser never has to
+    // recalculate layout in the middle of a frame.
+    const loop = ({ timestamp }: { timestamp: number }) => lenis.raf(timestamp);
+    frame.update(loop, true);
 
     // Same-page anchor links: smooth scroll with one fixed header offset.
     const onClick = (e: MouseEvent) => {
@@ -48,7 +48,7 @@ export function SmoothScroll() {
     document.addEventListener("click", onClick);
     return () => {
       document.removeEventListener("click", onClick);
-      cancelAnimationFrame(raf);
+      cancelFrame(loop);
       lenis.destroy();
       window.__lenis = undefined;
     };

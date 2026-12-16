@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { HeroBackdrop } from "@/components/sections/HeroBackdrop";
+import { AnswerBlock } from "@/components/sections/AnswerBlock";
+import { pageMetadata } from "@/lib/seo";
 import { ServicesStack, type StackItem } from "@/components/sections/ServicesStack";
 import { ProcessStepper } from "@/components/sections/ProcessStepper";
 import { HoverSlider } from "@/components/sections/HoverSlider";
@@ -13,7 +15,20 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { Icon } from "@/components/ui/Icon";
 import { CaseCard, ArticleCard } from "@/components/cards/Cards";
 import { getCases, getArticles } from "@/lib/content";
-import { brands } from "@/data/registry";
+import { HeroOrb } from "@/components/sections/HeroOrb";
+import { TestimonialGlobe } from "@/components/ui/testimonial-globe";
+import { groupOffices } from "@/data/company";
+
+// Home: the audit's target query is "custom software and AI development company".
+export const metadata: Metadata = pageMetadata(
+  {
+    title: "Software, AI and IT consulting company | Helios Solutions",
+    absolute: true,
+    description:
+      "Helios Solutions builds custom software, data platforms and AI for businesses in Europe and North America. Founded in 2006, 200+ people. Talk to an engineer.",
+  },
+  "/",
+);
 
 const intents = [
   { title: "Add AI to a product or process", text: "LLM apps, RAG, AI agents", href: "/generative-ai/", icon: "spark" as const },
@@ -24,7 +39,7 @@ const intents = [
 const stats = [
   { value: "2006", label: "founded in Vadodara, India" },
   { value: "200+", label: "people across the group" },
-  { value: "400+", label: "success stories" },
+  { value: "400+", label: "projects delivered" },
   { value: "12", label: "countries served" },
 ];
 
@@ -100,20 +115,14 @@ export default function Home() {
     <>
       {/* ------------------------------------------------ Hero */}
       <section className="hero hero--home">
-        <HeroBackdrop variant="home" />
         <div className="container hero__inner">
-          <Reveal y={10} delay={0.05}>
-            <Link href="/how-we-build/" className="pill-link">
-              <span className="pill-link__dot" />
-              Software, data and AI engineering since 2006
-              <Icon name="arrowRight" size={14} />
-            </Link>
-          </Reveal>
-          <SplitWords text={"AI-ready software for\nEuropean businesses"} className="h-display hero__title" highlight={["AI-ready"]} />
+          <div className="hero-home__split">
+          <div className="hero-home__copy">
+          <SplitWords text={"Software and AI for\nEuropean businesses"} className="h-display hero__title" highlight={["AI"]} />
           <Reveal delay={0.45} y={16}>
             <p className="lead hero__lead">
-              We design, build and run software, data platforms and generative AI features. Engineering teams in India, client leads in Switzerland, Sweden and the
-              Netherlands.
+              Helios Solutions designs, builds and runs custom software, data platforms and generative AI. Engineering in Vadodara, India since 2006, with client
+              teams in Switzerland, Sweden and the Netherlands.
             </p>
           </Reveal>
           <Reveal delay={0.6} y={16}>
@@ -137,6 +146,11 @@ export default function Home() {
               </li>
             </ul>
           </Reveal>
+          </div>
+          <Reveal delay={0.3} y={24} className="hero-home__visual">
+            <HeroOrb />
+          </Reveal>
+          </div>
 
           <div className="intents">
             <p className="intents__label">What do you need?</p>
@@ -182,10 +196,27 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ------------------------------------------------ Direct answer (AEO/GEO) */}
+      <AnswerBlock
+        q="What does Helios Solutions do?"
+        a="Helios Solutions is a software development company founded in 2006 in Vadodara, India. Its 200+ people design, build and run custom software, data platforms and generative AI for businesses in Europe and North America, from LLM apps and Power BI reporting to legacy modernisation, cloud migration and dedicated engineering teams."
+        facts={[
+          { label: "Founded", value: "2006, Vadodara, India" },
+          { label: "Founder", value: "Jigar Shah" },
+          { label: "People", value: "200+ across the group" },
+          { label: "Client teams", value: "Switzerland, Sweden, Netherlands" },
+        ]}
+      />
+
       {/* ------------------------------------------------ Services stack */}
       <section className="section section--mist services-home">
         <div className="container">
-          <SectionHead eyebrow="What we do" title="Four ways we help" intro="Each line opens its own page with real offers, proof and a form." link={{ label: "All services", href: "/services/" }} />
+          <SectionHead
+            eyebrow="What we do"
+            title="Software, data and AI services"
+            intro="Four service lines. Each opens its own page with offers, case studies and answers to the questions buyers ask."
+            link={{ label: "All Helios Solutions services", href: "/services/" }}
+          />
         </div>
         <div className="container">
           <ServicesStack items={stack} />
@@ -220,7 +251,7 @@ export default function Home() {
       {/* ------------------------------------------------ Selected work */}
       <section className="section">
         <div className="container">
-          <SectionHead eyebrow="Case studies" title="Selected work" link={{ label: "See all case studies", href: "/casestudy/" }} />
+          <SectionHead eyebrow="Case studies" title="Selected client work" link={{ label: "See all 17 case studies", href: "/casestudy/" }} />
           <div className="work-grid">
             <Reveal className="work-grid__main">{featured && <CaseCard c={featured} size="lg" />}</Reveal>
             <Stagger className="work-grid__side">
@@ -237,7 +268,12 @@ export default function Home() {
       {/* ------------------------------------------------ Industries */}
       <section className="section section--mist">
         <div className="container">
-          <SectionHead eyebrow="Industries" title="Industries we know well" link={{ label: "All industries", href: "/industries/" }} />
+          <SectionHead
+            eyebrow="Industries"
+            title="Industries we build software for"
+            intro="Helios Solutions has published case studies in healthcare, manufacturing, retail, transport and logistics, insurance, education and construction."
+            link={{ label: "All industries", href: "/industries/" }}
+          />
           <HoverSlider
             items={[
               { title: "Healthcare", text: "Telemonitoring apps, patient data, FHIR/HL7 and EU MDR", href: "/healthcare-solutions/", image: "doctor-phone" },
@@ -267,38 +303,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ------------------------------------------------ Helios Group */}
-      <section className="section group-band">
-        <div className="container">
-          <SectionHead
-            eyebrow="Helios Group"
-            title="One group, five brands"
-            intro="Each brand serves a different buyer. Your project goes to the one that fits."
-            link={{ label: "How our brands fit together", href: "/helios-group/" }}
-          />
-          <SpotlightGrid className="brand-grid brand-grid--light">
-            {brands.map((b, i) => (
-              <Reveal key={b.key} delay={i * 0.07}>
-                <a href={b.url} target="_blank" rel="noopener noreferrer" className="spot brand-card" style={{ ["--accent" as string]: b.accent }}>
-                  <span className="brand-card__role">{b.role}</span>
-                  <span className="brand-card__name">{b.name}</span>
-                  <span className="brand-card__text">{b.text}</span>
-                  <span className="brand-card__url">
-                    {b.domain} <Icon name="arrowUpRight" size={14} />
-                  </span>
-                </a>
-              </Reveal>
-            ))}
-          </SpotlightGrid>
-        </div>
-      </section>
+      {/* ------------------------------------------------ Helios Group: where we work from */}
+      <TestimonialGlobe
+        items={groupOffices}
+        mark="pin"
+        eyebrow="Helios Group"
+        heading="Where does Helios Solutions work?"
+        caption="Helios Solutions engineers work from the delivery centre in Vadodara, India. Client teams sit in Épalinges, Switzerland (SwissHelios), Sweden (Nordic Helios) and the Netherlands (Helios Benelux), and the sister brand Marici serves US buyers from Seattle. Pick a pin to see who works where."
+        counterLabels={{ item: ["office", "offices"], country: ["country", "countries"] }}
+        labels={{ previous: "Previous office", next: "Next office", pin: "Show the office of" }}
+        autoplay
+        interval={4200}
+        size={460}
+        action={<ArrowLink href="/helios-group/">How our brands fit together</ArrowLink>}
+      />
 
       <CtaMarquee />
 
       {/* ------------------------------------------------ Insights */}
       <section className="section">
         <div className="container">
-          <SectionHead eyebrow="Insights" title="From the Generative AI topic hub" link={{ label: "All Generative AI articles", href: "/blog/topic/generative-ai/" }} />
+          <SectionHead eyebrow="Insights" title="Generative AI insights from our engineers" link={{ label: "All Generative AI articles", href: "/blog/topic/generative-ai/" }} />
           <Stagger className="card-grid card-grid--3">
             {articles.map((a) => (
               <StaggerItem key={a.slug}>

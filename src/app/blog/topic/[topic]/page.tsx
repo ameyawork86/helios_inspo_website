@@ -10,6 +10,7 @@ import { NewsletterBand } from "@/components/sections/NewsletterBand";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { pageMetadata } from "@/lib/seo";
 import { getTopic, articlesForTopic, getPage, casesForService, topicName, topicCount } from "@/lib/content";
 
 export const dynamicParams = false;
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
   const { topic } = await params;
   const t = getTopic(topic);
   if (!t) return {};
-  return { title: `${t.name} insights`, description: t.intro.split(". ").slice(0, 2).join(". ") + ".", alternates: { canonical: `/blog/topic/${t.slug}/` } };
+  return pageMetadata(t.seo, `/blog/topic/${t.slug}/`);
 }
 
 export default async function TopicPage({ params }: { params: Promise<{ topic: string }> }) {
@@ -38,6 +39,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
   return (
     <>
       <PageHero
+        className="hero--insights"
         size="sm"
         crumbs={[{ label: "Insights", href: "/blog/" }, { label: "Topics", href: "/blog/topic/" }, { label: t.name }]}
         eyebrow={`Topic hub · ${list.length} ${list.length === 1 ? "article" : "articles"}`}
@@ -56,7 +58,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
                 <span className="h4">{service.name}</span>
                 <span className="muted">{service.menuText}</span>
                 <span className="case-card__more">
-                  Explore the service <Icon name="arrowRight" size={16} />
+                  Explore {service.name.toLowerCase()} services <Icon name="arrowRight" size={16} />
                 </span>
               </Link>
             </Reveal>

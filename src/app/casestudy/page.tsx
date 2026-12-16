@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata, SITE } from "@/lib/seo";
+import { AnswerBlock } from "@/components/sections/AnswerBlock";
 import { Suspense } from "react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CaseHub, type CaseMeta } from "@/components/sections/CaseHub";
@@ -9,14 +11,18 @@ import { Counter } from "@/components/motion/Counter";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Icon } from "@/components/ui/Icon";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { sortedCases, featuredCase, industryName, serviceName, allTech, caseIndustries, caseServices } from "@/lib/content";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Case studies",
-  description: "Real projects with real outcomes. Filter Helios Solutions case studies by industry, service or technology.",
-  alternates: { canonical: "/casestudy/" },
-};
+export const metadata: Metadata = pageMetadata(
+  {
+    title: "Case studies: software and AI projects",
+    description:
+      "17 Helios Solutions case studies: AI, IoT, data, cloud and e-commerce projects for clients in Europe and the US. Filter by industry, service or technology.",
+  },
+  "/casestudy/",
+);
 
 export default function CaseStudiesPage() {
   const f = featuredCase;
@@ -32,16 +38,34 @@ export default function CaseStudiesPage() {
     tag: c.tag,
     client: c.client,
   }));
+  const listLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Helios Solutions case studies",
+    url: `${SITE.url}/casestudy/`,
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: sortedCases.length,
+      itemListElement: sortedCases.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.headline, url: `${SITE.url}/casestudy/${c.slug}/` })),
+    },
+  };
   const cards = Object.fromEntries(rest.map((c) => [c.slug, <CaseCard key={c.slug} c={c} />]));
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listLd) }} />
       <PageHero
+        className="hero--case-studies"
         size="sm"
         crumbs={[{ label: "Case studies" }]}
         eyebrow="Case studies"
-        title="Work we have delivered"
-        lead="Real projects with real outcomes. Filter by industry, service or technology. Client names and figures appear only with written consent."
+        title="Case studies: software and AI work we have delivered"
+        lead="Helios Solutions has built custom software since 2006 from its delivery centre in Vadodara, India. Filter these projects by industry, service or technology. Client names and figures appear only with written consent."
+      />
+
+      <AnswerBlock
+        q="What kinds of software has Helios Solutions built for clients?"
+        a="Helios Solutions has built AI and computer-vision systems, IoT platforms for machines and construction sites, Power BI analytics, cloud SaaS migrations, e-commerce platforms and healthcare apps. Its published case studies cover retail and e-commerce (4), healthcare (3), manufacturing (2), transport, insurance, education, construction and HR clients in the Netherlands, Ireland, Germany, Switzerland, France and the United States."
       />
 
       <section className="section section--tight">
@@ -92,16 +116,16 @@ export default function CaseStudiesPage() {
 
       <section className="section section--mist">
         <div className="container library">
-          <SectionHead eyebrow="One library, five brands" title="Every story lives here once" intro="Helios Benelux, Marici and Nordic Helios show these stories as references or localised versions that link back here." />
+          <SectionHead eyebrow="One library for the whole group" title="Every story lives here once" intro="Helios Benelux, Marici and Nordic Helios show these stories as references or localised versions that link back here." />
           <ul className="library__list">
             <li>
-              <strong>Helios Benelux</strong> Dutch versions with their own URL
+              <BrandLogo brand={{ key: "benelux", name: "Helios Benelux" }} height={20} /> Dutch versions with their own URL
             </li>
             <li>
-              <strong>Marici</strong> Reference cards
+              <BrandLogo brand={{ key: "marici", name: "Marici" }} height={20} /> Reference cards
             </li>
             <li>
-              <strong>Nordic Helios</strong> Reference cards
+              <BrandLogo brand={{ key: "nordic", name: "Nordic Helios" }} height={20} /> Reference cards
             </li>
           </ul>
         </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactForm } from "@/components/forms/ContactForm";
@@ -8,27 +9,32 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Button, ArrowLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { brands } from "@/data/registry";
+import { BrandLogo, hasBrandLogo } from "@/components/ui/BrandLogo";
 import { SITE } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Contact us",
-  description: "One form for every request: projects, proposals, partnerships, support and careers. Helios Solutions replies within one working day.",
-  alternates: { canonical: "/connect-with-us/" },
-};
+export const metadata: Metadata = pageMetadata(
+  {
+    title: "Contact us: offices in India and Europe",
+    description:
+      "Contact Helios Solutions in Vadodara, Switzerland, Sweden or the Netherlands. One form for projects, proposals, partnerships and jobs. Reply in one working day.",
+  },
+  "/connect-with-us/",
+);
 
 export default function ContactPage() {
   return (
     <>
       <PageHero
+        className="hero--contact"
         size="sm"
         crumbs={[{ label: "Contact" }]}
         eyebrow="Contact"
         title="How can we help?"
-        lead="One form for every request. Pick what it is about and we route it to the right person. We reply within one working day."
+        lead="One form for every Helios Solutions request. Pick what it is about and we route it to the right person in Vadodara, Switzerland, Sweden or the Netherlands. We reply within one working day."
       />
       <section className="section section--tight contact">
         <div className="container contact__grid">
-          <Reveal>
+          <Reveal className="contact__form">
             <Suspense fallback={<div className="form-card form-card--skeleton" aria-hidden="true" />}>
               <ContactForm />
             </Suspense>
@@ -65,10 +71,10 @@ export default function ContactPage() {
                 {brands.map((b) => (
                   <li key={b.key}>
                     <a href={b.url} target="_blank" rel="noopener noreferrer">
-                      <span className="brand-pill__dot" style={{ background: b.accent }} />
+                      {!hasBrandLogo(b.key) && <span className="brand-pill__dot" style={{ background: b.accent }} />}
                       <span>
-                        <strong>{b.name}</strong>
-                        <span className="muted">{b.key === "solbi" ? "BI product demo" : b.key === "marici" ? "US and global" : b.key === "nordic" ? "Nordic team" : "Dutch team"}</span>
+                        {hasBrandLogo(b.key) ? <BrandLogo brand={b} height={18} /> : <strong>{b.name}</strong>}
+                        <span className="muted">{b.contactNote}</span>
                       </span>
                       <Icon name="arrowUpRight" size={14} />
                     </a>
@@ -82,7 +88,7 @@ export default function ContactPage() {
       </section>
       <section className="section section--mist">
         <div className="container">
-          <SectionHead eyebrow="Offices" title="Where to find us" />
+          <SectionHead eyebrow="Offices" title="Helios Solutions offices and phone numbers" />
           <OfficeList />
         </div>
       </section>

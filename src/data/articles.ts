@@ -9,6 +9,12 @@ export const articles: Article[] = [
     topic: "generative-ai",
     extraTopics: ["digital-transformation"],
     date: "2026-05-27",
+    updated: "2026-12-16",
+    seo: {
+      title: "AI storytelling for enterprise IT",
+      description:
+        "How generative AI turns release notes, incident reports and architecture decisions into clear stories for each audience, and how to keep them accurate.",
+    },
     readMins: 7,
     excerpt:
       "Generative AI can turn dense technical material into stories that executives, users and customers actually read. Used well, it shortens the path from a system change to shared understanding; used carelessly, it produces confident noise.",
@@ -25,7 +31,7 @@ export const articles: Article[] = [
         id: "why-it-needs-stories",
         heading: "Why enterprise IT needs better stories",
         paragraphs: [
-          "IT teams produce a great deal of writing: release notes, change requests, incident reviews, architecture records and project updates. Most of it is accurate and almost none of it is read by the people who need it. A finance director does not want a list of ticket numbers; they want to know what changed, why it matters and what they should do. The gap is not a lack of information. It is that the same facts need telling differently for each audience, and few teams have the time to do that well.",
+          "AI is reshaping storytelling in enterprise IT by turning technical facts, such as release notes, incident reports and architecture decisions, into clear narratives for each audience. IT teams already produce plenty of accurate writing, but almost none of it is read by the people who need it. A finance director does not want a list of ticket numbers; they want to know what changed, why it matters and what they should do. Generative AI helps tell the same facts differently for each audience, a job few teams have time to do well.",
           "Stories work because they give facts an order and a reason. A good incident summary explains what users saw, what caused it, what was done and what will stop it happening again. A good roadmap update links technical work to business outcomes. These are patterns, and patterns are something large language models handle well. That is why storytelling has become one of the quieter but more useful applications of generative AI inside IT departments.",
         ],
       },
@@ -52,7 +58,7 @@ export const articles: Article[] = [
         heading: "Disclosure, accuracy and governance",
         paragraphs: [
           "The EU AI Act introduces transparency obligations for some AI-generated content, including text published to inform the public on matters of public interest, unless it has been reviewed by a person who holds editorial responsibility. Internal briefings are lower risk, but labelling AI-assisted content consistently is a sensible default. It sets honest expectations and makes it easier to adapt if rules or internal policies tighten later.",
-          "Accuracy should be measured, not hoped for. Sample AI-assisted stories each month and check them against their sources for errors, omissions and overstatement. Track what reviewers change, because that shows where prompts or templates need work. At Helios, our teams use the same principle in delivery documentation: AI drafts, a person who knows the system is accountable for every word, and the sources sit alongside the text.",
+          "Accuracy should be measured, not hoped for. Sample AI-assisted stories each month and check them against their sources for errors, omissions and overstatement. Track what reviewers change, because that shows where prompts or templates need work. At Helios Solutions, our teams use the same principle in delivery documentation: AI drafts, a person who knows the system is accountable for every word, and the sources sit alongside the text.",
         ],
       },
     ],
@@ -67,6 +73,12 @@ export const articles: Article[] = [
     topic: "generative-ai",
     extraTopics: ["ai-governance"],
     date: "2026-04-09",
+    updated: "2026-12-16",
+    seo: {
+      title: "Domain-specific LLMs for enterprises",
+      description:
+        "What domain-specific LLMs are, when retrieval beats fine-tuning, and how enterprises can build precise, governed language models on their own data and terms.",
+    },
     readMins: 6,
     excerpt:
       "General-purpose language models know a little about everything and not enough about your business. This guide explains the ways to make a model domain-specific, from retrieval to fine-tuning, and how to choose between them.",
@@ -83,7 +95,7 @@ export const articles: Article[] = [
         id: "why-generic-falls-short",
         heading: "Why generic models fall short in the enterprise",
         paragraphs: [
-          "Large general-purpose models are trained on broad public data. They write fluently and reason reasonably well, but they do not know your product catalogue, your contract terms, your internal acronyms or the regulations that apply to your sector in detail. When asked, they often guess, and a confident guess in a claims process, a maintenance manual or a legal review is a real cost rather than a curiosity.",
+          "A domain-specific LLM is a language model adapted to one industry or organisation through retrieval, fine-tuning, smaller specialised models or a mix of these, so it answers from that domain's facts rather than guessing. Generic models are trained on broad public data. They write fluently, but they do not know your product catalogue, contract terms, internal acronyms or sector regulations in detail, and a confident guess in a claims process, a maintenance manual or a legal review is a real cost rather than a curiosity.",
           "Generic models also bring practical problems. They may be larger and more expensive than a task needs, their behaviour can change when the provider updates them, and sending sensitive data to an external API raises questions under GDPR and internal policy. None of this means general models are the wrong tool. It means most enterprise use cases need some form of adaptation before they are dependable enough for daily work.",
         ],
       },
@@ -110,7 +122,7 @@ export const articles: Article[] = [
         heading: "Evaluation and governance for precision AI",
         paragraphs: [
           "A domain-specific model is only as good as the evidence that it works. Build an evaluation set of real questions with agreed good answers, written with subject-matter experts, and run it every time you change the model, prompt or retrieval index. Measure factual accuracy, citation correctness and refusal behaviour, not just whether answers read well. Keep the set growing as users find new failure cases.",
-          "Governance covers the training and retrieval data as well as the model. Record where data came from, whether it contains personal data, who may see which documents and how long it is kept. Test for the risks listed in the OWASP Top 10 for LLM Applications, such as prompt injection and sensitive information disclosure. Helios teams treat this evaluation and documentation as part of the build, not as a final checklist.",
+          "Governance covers the training and retrieval data as well as the model. Record where data came from, whether it contains personal data, who may see which documents and how long it is kept. Test for the risks listed in the OWASP Top 10 for LLM Applications, such as prompt injection and sensitive information disclosure. Helios Solutions teams treat this evaluation and documentation as part of the build, not as a final checklist.",
         ],
       },
     ],
@@ -126,6 +138,12 @@ export const articles: Article[] = [
     topic: "ai-governance",
     extraTopics: ["healthcare-mhealth"],
     date: "2026-03-02",
+    updated: "2026-12-16",
+    seo: {
+      title: "Privacy-first AI for regulated industries",
+      description:
+        "What privacy-first AI means in finance, health and insurance: data minimisation, EU hosting, permission-aware retrieval and human review to speed approvals.",
+    },
     readMins: 6,
     excerpt:
       "In healthcare, finance and insurance, the organisations that move fastest with AI are often the ones that took privacy most seriously at the start. Here is how privacy-first design turns a constraint into an advantage.",
@@ -141,7 +159,7 @@ export const articles: Article[] = [
         id: "privacy-as-advantage",
         heading: "Why privacy is an advantage, not a brake",
         paragraphs: [
-          "In regulated sectors, AI projects rarely fail because the model is not clever enough. They stall because the data protection officer, the security team or a regulator cannot get a clear answer to basic questions: what personal data is used, where it goes, who can see it and how a decision can be explained. Each unanswered question adds weeks. A project that can answer them on day one moves through approvals quickly.",
+          "Privacy-first AI means designing data flows, models and access controls so that personal data is minimised, protected and accounted for from the first prototype. In regulated sectors this is an advantage, because AI projects rarely stall on the model. They stall when the data protection officer, the security team or a regulator cannot get clear answers: what personal data is used, where it goes, who can see it and how a decision can be explained. A project that can answer on day one moves through approvals quickly.",
           "Customers and patients notice too. Organisations that can say plainly how their AI uses data, and show that it stays within agreed boundaries, find it easier to win trust and contracts. Procurement teams in healthcare, banking and the public sector increasingly ask for this evidence as standard. Privacy-first design is therefore a delivery accelerator and a sales asset, as well as a legal requirement.",
         ],
       },
@@ -168,7 +186,7 @@ export const articles: Article[] = [
         heading: "Getting started without stalling",
         paragraphs: [
           "Pick a first use case with clear value and contained risk, such as internal document search, summarisation for staff or drafting support with human approval. Involve the data protection officer and security team in the first design session rather than the last review. Write a short data flow diagram and a one-page description of purpose, data and controls; these become the backbone of the impact assessment.",
-          "Then build a working pilot with real controls, not a demo that will be rebuilt later. Measure both value and risk: time saved, accuracy and any privacy incidents or near misses. Helios teams work this way with healthcare and other regulated clients, keeping data in the agreed region and documenting decisions as they are made, so the pilot can grow into production without starting again.",
+          "Then build a working pilot with real controls, not a demo that will be rebuilt later. Measure both value and risk: time saved, accuracy and any privacy incidents or near misses. Helios Solutions teams work this way with healthcare and other regulated clients, keeping data in the agreed region and documenting decisions as they are made, so the pilot can grow into production without starting again.",
         ],
       },
     ],
@@ -184,6 +202,12 @@ export const articles: Article[] = [
     topic: "generative-ai",
     extraTopics: ["software-architecture", "devops-mlops"],
     date: "2026-02-02",
+    updated: "2026-12-16",
+    seo: {
+      title: "What is AI-native development?",
+      description:
+        "What AI-native development is, how it changes developer experience, platform engineering and the software lifecycle, and the engineering basics it depends on.",
+    },
     readMins: 6,
     excerpt:
       "AI-native development treats AI assistance as part of how software is designed, built and run, not a plug-in for typing code faster. It changes developer experience, platform engineering and the way teams are held accountable.",
@@ -200,7 +224,7 @@ export const articles: Article[] = [
         id: "devex-with-genai",
         heading: "Redefining developer experience (DevEx) with GenAI",
         paragraphs: [
-          "Developer experience is about how easily engineers can do good work: how quickly they understand a codebase, get feedback and ship a change. Generative AI touches every part of that. Assistants in the editor suggest code and tests, explain unfamiliar modules and draft documentation. Chat interfaces answer questions about internal systems. Review tools flag likely bugs before a person looks. The cumulative effect is less time searching and waiting, and more time deciding.",
+          "AI-native development is an approach in which AI assistance is built into every stage of the software lifecycle, from requirements and design to testing, operations and documentation, rather than added as a single coding tool. It starts with developer experience: how quickly engineers understand a codebase, get feedback and ship a change. Assistants suggest code and tests, explain unfamiliar modules and draft documentation, chat interfaces answer questions about internal systems and review tools flag likely bugs before a person looks. The result is less time searching and waiting, and more time deciding.",
           "AI-native teams go further than adding an assistant. They write requirements and architecture notes in a form that tools can read, keep context files that describe conventions, and break work into pieces small enough for an AI to help with reliably. The developer's role shifts towards specifying intent, reviewing output and making judgement calls about design, security and trade-offs. That is still engineering, and arguably more demanding engineering.",
           "There are real costs. AI suggestions can be subtly wrong, out of date or insecure, and the speed of generation can tempt teams to accept code they do not fully understand. Good DevEx in an AI-native world therefore includes fast tests, clear review standards and a culture where saying 'I do not understand this change yet' is normal. Speed is only valuable if understanding keeps pace with it.",
         ],
@@ -220,7 +244,7 @@ export const articles: Article[] = [
         paragraphs: [
           "The next step is AI that participates across the lifecycle rather than only in the editor. Agents can triage incoming issues, propose fixes for failing builds, generate test cases from acceptance criteria, update dependencies and summarise incidents from logs. Each of these is a bounded task with clear inputs and a verifiable result, which is exactly where agents work best today.",
           "Accountability is what keeps this ecosystem healthy. Every AI-produced change should pass the same pipeline as human work, be reviewed by a named engineer and be traceable to the request that produced it. Research from DORA has found that AI adoption can raise individual productivity while also putting pressure on delivery stability, which is a reminder that more change is only useful if the system can absorb it safely.",
-          "For buyers, the practical question is how a partner uses AI, not whether. At Helios, our teams use AI throughout delivery with a person accountable for every change, and we are open with clients about where it is used. That combination of speed and ownership is what AI-native development should mean. Ask any partner to show you, concretely, how AI-assisted changes are reviewed, tested and traced.",
+          "For buyers, the practical question is how a partner uses AI, not whether. At Helios Solutions, our teams use AI throughout delivery with a person accountable for every change, and we are open with clients about where it is used. That combination of speed and ownership is what AI-native development should mean. Ask any partner to show you, concretely, how AI-assisted changes are reviewed, tested and traced.",
         ],
       },
     ],
@@ -236,6 +260,12 @@ export const articles: Article[] = [
     topic: "agentic-ai",
     extraTopics: ["generative-ai"],
     date: "2026-01-05",
+    updated: "2026-12-16",
+    seo: {
+      title: "AI agents for enterprise automation",
+      description:
+        "How AI agents plan, use tools and check results to automate enterprise work, which tasks suit them, and the permissions and logging that keep them safe.",
+    },
     readMins: 6,
     excerpt:
       "Rule-based automation handles predictable work; AI agents can handle work that needs judgement, as long as they are given narrow permissions and clear limits. This article explains where agents fit and how to deploy them safely.",
@@ -251,7 +281,7 @@ export const articles: Article[] = [
         id: "from-rules-to-agents",
         heading: "From rules to agents",
         paragraphs: [
-          "Enterprise automation has long relied on rules: workflow engines, scripts and robotic process automation that follow fixed steps. These work well when inputs are predictable, and break when they are not. An invoice in an unexpected layout, an email that mixes two requests or a supplier record with missing fields sends the case to a person. In many organisations, those exceptions are where most of the manual effort now sits.",
+          "Intelligent agents are changing enterprise automation by handling the exceptions that rule-based automation cannot. An AI agent uses a language model to plan steps, call tools or APIs, check results and decide what to do next. Workflow engines, scripts and robotic process automation follow fixed steps and work well when inputs are predictable. An invoice in an unexpected layout, an email that mixes two requests or a supplier record with missing fields still goes to a person, and in many organisations those exceptions are where most manual effort now sits.",
           "AI agents address that gap. An agent receives a goal, such as resolving a supplier query, and uses a language model to decide which steps to take. It can call tools: search a database, read a document, query an API, draft a reply. It observes the result and plans the next step. Research such as the ReAct approach showed how interleaving reasoning with actions makes models more capable at these multi-step tasks.",
         ],
       },
@@ -277,7 +307,7 @@ export const articles: Article[] = [
         heading: "Rolling out agents step by step",
         paragraphs: [
           "Begin in shadow mode: the agent proposes actions, people carry them out, and the team compares the two. This builds an evidence base of where the agent is reliable. Move to assisted mode, where the agent acts on low-risk steps and requests approval for the rest. Only then consider autonomy for narrow, well-understood tasks, with monitoring and the ability to switch the agent off instantly.",
-          "Measure outcomes that matter to the business: handling time, error rates, backlog size and user satisfaction, alongside cost per task. Expect to iterate on prompts, tools and guardrails for some time after launch. Helios builds agents this way, with narrow permissions and logging from the first version, so the people who own a process can see what the agent did and why.",
+          "Measure outcomes that matter to the business: handling time, error rates, backlog size and user satisfaction, alongside cost per task. Expect to iterate on prompts, tools and guardrails for some time after launch. Helios Solutions builds agents this way, with narrow permissions and logging from the first version, so the people who own a process can see what the agent did and why.",
         ],
       },
     ],
@@ -293,6 +323,12 @@ export const articles: Article[] = [
     topic: "generative-ai",
     extraTopics: ["chatbots"],
     date: "2025-11-04",
+    updated: "2026-12-16",
+    seo: {
+      title: "RAG vs RAT vs RAR: retrieval augmentation",
+      description:
+        "RAG, RAT and RAR compared: how each retrieval augmentation technique works, where it fits, its costs and limits, and how to choose one for an LLM app.",
+    },
     readMins: 6,
     excerpt:
       "Retrieval augmentation is how most business AI systems stay grounded in real data. This guide explains classic RAG, retrieval-augmented thoughts (RAT) and retrieval-augmented reasoning (RAR), and when each is worth the extra complexity.",
@@ -309,7 +345,7 @@ export const articles: Article[] = [
         id: "classic-rag",
         heading: "Classic RAG: grounding answers in your data",
         paragraphs: [
-          "Retrieval-augmented generation was described by Lewis and colleagues in 2020 and has become the standard pattern for business question answering. Documents are split into chunks, converted into vector embeddings and stored in an index. When a user asks a question, the system retrieves the most relevant chunks and passes them to the language model with instructions to answer from that context and cite it.",
+          "RAG, RAT and RAR are three ways to give a language model external evidence. Retrieval-augmented generation (RAG) retrieves passages before answering; retrieval-augmented thoughts (RAT) retrieves information to revise each reasoning step; retrieval-augmented reasoning (RAR) alternates retrieval and reasoning over several rounds. RAG, described by Lewis and colleagues in 2020, is the standard pattern for business question answering. Documents are split into chunks, converted into vector embeddings and indexed; at query time the most relevant chunks go to the model with instructions to answer from that context and cite it.",
           "RAG solves several problems at once. Answers reflect current documents without retraining the model. Sources can be shown to the user, which builds trust and makes errors easy to spot. Access control can be applied at retrieval time, so people only receive answers drawn from content they are allowed to see. For most internal assistants, support bots and document search tools, a well-built RAG system is all that is needed.",
           "Most RAG failures are retrieval failures. If the right passage is not found, the model cannot use it. Practical improvements include sensible chunking that respects document structure, hybrid search that combines keywords with vectors, re-ranking of results and metadata filters for dates, products or regions. Measure retrieval quality separately from answer quality so you know which part to fix. Logging the retrieved passages for each answer makes this diagnosis much quicker.",
         ],
@@ -336,7 +372,7 @@ export const articles: Article[] = [
         heading: "Choosing the right technique",
         paragraphs: [
           "Start with classic RAG and make it good. Build an evaluation set of real questions, measure whether the right passages are retrieved and whether answers are faithful to them, and improve chunking and search before adding sophistication. Many teams find that a well-tuned single-pass RAG system meets most needs at a fraction of the cost of more advanced patterns. Simpler systems are also easier to debug and to explain to auditors.",
-          "Move to RAT or RAR when evaluation shows specific failure types: errors that compound over long outputs suggest RAT, while questions needing evidence from several places suggest RAR. Test the more complex pattern on the same evaluation set and compare accuracy, latency and cost. Helios teams follow this progression in client projects, adding complexity only where the measurements justify it.",
+          "Move to RAT or RAR when evaluation shows specific failure types: errors that compound over long outputs suggest RAT, while questions needing evidence from several places suggest RAR. Test the more complex pattern on the same evaluation set and compare accuracy, latency and cost. Helios Solutions teams follow this progression in client projects, adding complexity only where the measurements justify it.",
         ],
       },
     ],
@@ -352,6 +388,12 @@ export const articles: Article[] = [
     topic: "ai-machine-learning",
     extraTopics: ["data-analytics-bi"],
     date: "2025-12-09",
+    updated: "2026-12-16",
+    seo: {
+      title: "Why data quality matters for AI and ML",
+      description:
+        "Why data quality decides AI and ML success: the dimensions that matter, how bad data quietly degrades models, and how to treat data as a product with owners.",
+    },
     readMins: 5,
     excerpt:
       "Models learn whatever the data teaches them, including its gaps and mistakes. This article explains which data quality problems matter most for AI and how to fix them before they reach production.",
@@ -367,7 +409,7 @@ export const articles: Article[] = [
         id: "why-quality-matters",
         heading: "Why data quality matters more for AI than for reporting",
         paragraphs: [
-          "In a report, a data error is usually visible. A wrong total looks odd and someone asks about it. In a machine learning model, errors are absorbed silently. The model learns from every record, including duplicates, mislabelled examples and missing values filled with defaults, and the effect shows up only as lower accuracy or strange behaviour in particular cases. By then it is hard to trace back to the cause.",
+          "Data quality is crucial for AI and ML because a model learns from every record it is given, errors included. In a report, a data error is usually visible: a wrong total looks odd and someone asks about it. In a machine learning model, duplicates, mislabelled examples and missing values filled with defaults are absorbed silently, and the effect shows up only as lower accuracy or strange behaviour in particular cases. By then it is hard to trace back to the cause.",
           "AI also raises the stakes on representativeness. A model trained mostly on data from one region, product line or customer group may perform well on average and poorly for everyone else. The EU AI Act reflects this: for high-risk systems it requires training, validation and testing data to be relevant, sufficiently representative and, as far as possible, free of errors and complete for the intended purpose.",
         ],
       },
@@ -386,7 +428,7 @@ export const articles: Article[] = [
         paragraphs: [
           "Treat important datasets as products. Give each one an owner, a written description of what each field means and how it is produced, and known limitations. Documentation practices such as datasheets for datasets provide a useful template. This reduces the time each new project spends rediscovering the same quirks, and it gives auditors and model reviewers something concrete to check.",
           "Automate quality checks in the pipeline: row counts, null rates, value ranges, referential integrity and distribution shifts compared with the previous load. Fail loudly when a check breaks rather than passing bad data downstream. After a model goes live, monitor its inputs for drift as well as its outputs for accuracy, because the world the model was trained on will change.",
-          "Helios data engineers usually begin AI engagements with a short data assessment for exactly this reason. Knowing early which data is trustworthy, which needs fixing and which is missing saves far more time than it costs, and it often reveals a simpler first use case than the one originally planned. Fixing a known data problem before modelling is almost always cheaper than explaining a disappointing model afterwards.",
+          "Helios Solutions data engineers usually begin AI engagements with a short data assessment for exactly this reason. Knowing early which data is trustworthy, which needs fixing and which is missing saves far more time than it costs, and it often reveals a simpler first use case than the one originally planned. Fixing a known data problem before modelling is almost always cheaper than explaining a disappointing model afterwards.",
         ],
       },
     ],
@@ -402,6 +444,11 @@ export const articles: Article[] = [
     topic: "ai-governance",
     extraTopics: ["ai-machine-learning"],
     date: "2025-11-25",
+    seo: {
+      title: "What is synthetic data? Uses and privacy",
+      description:
+        "What synthetic data is, how it is generated, where it helps in testing and ML training, and why it is not automatically anonymous under GDPR. A practical guide.",
+    },
     readMins: 5,
     excerpt:
       "Synthetic data lets teams build, test and share without exposing real people's records. It is powerful, but it is not automatically anonymous, and it is not a substitute for real data in every case.",
@@ -443,7 +490,7 @@ export const articles: Article[] = [
         heading: "Getting started with synthetic data",
         paragraphs: [
           "Begin with a specific purpose, because the right balance of utility and privacy depends on it. Test data for a web application needs realistic formats and edge cases, not perfect statistical fidelity. Training data for a model needs fidelity in the relationships the model depends on. Define success measures for both utility and privacy before generating anything. Agree who will sign off each measure, including the data protection officer for the privacy side.",
-          "Start small, with one dataset and one use, and validate the results with the people who know the real data best. Mature open-source and commercial tools exist, so building a generator from scratch is rarely necessary. Helios teams use synthetic and masked data in development and testing for clients in regulated sectors, which lets our engineers work productively without routine access to production records.",
+          "Start small, with one dataset and one use, and validate the results with the people who know the real data best. Mature open-source and commercial tools exist, so building a generator from scratch is rarely necessary. Helios Solutions teams use synthetic and masked data in development and testing for clients in regulated sectors, which lets our engineers work productively without routine access to production records.",
         ],
       },
     ],
@@ -458,6 +505,12 @@ export const articles: Article[] = [
     topic: "data-analytics-bi",
     extraTopics: ["cloud-computing"],
     date: "2025-07-22",
+    updated: "2026-12-16",
+    seo: {
+      title: "Choosing a modern data platform",
+      description:
+        "A guide for business leaders on choosing a modern data platform: warehouses, lakes and lakehouses compared, what to prioritise, and how to deliver value early.",
+    },
     readMins: 6,
     excerpt:
       "Warehouse, lake or lakehouse? Build or buy? This guide explains the main options for a modern data platform in plain terms and gives business leaders a simple way to choose.",
@@ -474,7 +527,7 @@ export const articles: Article[] = [
         id: "what-a-platform-does",
         heading: "What a modern data platform actually does",
         paragraphs: [
-          "Every data platform performs the same core jobs. It ingests data from source systems such as ERP, CRM, e-commerce and machine data. It stores and organises that data, cleaning it and modelling it into consistent definitions such as customer, order and margin. It serves it to reports, dashboards, analysts and increasingly to AI applications. Around all of this sit security, governance and monitoring.",
+          "Choose a modern data platform by starting from the questions the business needs answered, the skills available to run it and its total cost over several years, not from vendor feature lists. Every platform performs the same core jobs. It ingests data from systems such as ERP, CRM, e-commerce and machines; stores, cleans and models it into consistent definitions such as customer, order and margin; and serves it to reports, dashboards, analysts and AI applications. Security, governance and monitoring sit around all of this.",
           "What makes a platform modern is mostly how these jobs are done: managed cloud services instead of servers you maintain, storage and compute that scale separately, pipelines defined as code and tested like software, and built-in support for both structured tables and less structured data. The result should be faster delivery of new data products and lower running effort, not just new technology.",
         ],
       },
@@ -501,7 +554,7 @@ export const articles: Article[] = [
         heading: "Delivering value early",
         paragraphs: [
           "Avoid the long build that delivers nothing for a year. Pick one business area, connect its sources, model a small set of trusted measures and put a dashboard in front of real users within weeks. Use that release to establish the patterns everyone else will follow: naming, testing, access control and documentation. Then add domains one at a time. Early users will also tell you which data matters most.",
-          "Invest in the data model and definitions as much as in pipelines. A platform that loads everything but leaves each analyst to define revenue differently has not solved the problem. Helios data engineers follow this incremental approach in platform projects, combining dimensional modelling principles with modern cloud tooling, so clients see trusted numbers early and the platform grows with demand.",
+          "Invest in the data model and definitions as much as in pipelines. A platform that loads everything but leaves each analyst to define revenue differently has not solved the problem. Helios Solutions data engineers follow this incremental approach in platform projects, combining dimensional modelling principles with modern cloud tooling, so clients see trusted numbers early and the platform grows with demand.",
         ],
       },
     ],
@@ -517,6 +570,12 @@ export const articles: Article[] = [
     topic: "data-analytics-bi",
     extraTopics: ["microsoft-dotnet"],
     date: "2025-06-10",
+    updated: "2026-12-16",
+    seo: {
+      title: "Power BI reports that teams actually use",
+      description:
+        "How to build Power BI reports teams actually use: start from decisions, use a star schema and certified datasets, keep reports fast and measure adoption.",
+    },
     readMins: 4,
     excerpt:
       "Plenty of Power BI reports are built; far fewer are opened twice. Here is what separates reports that change decisions from reports that gather dust.",
@@ -532,7 +591,7 @@ export const articles: Article[] = [
         id: "why-reports-go-unused",
         heading: "Why so many reports go unused",
         paragraphs: [
-          "Reports go unused for predictable reasons. They try to serve everyone and end up serving no one, with dozens of visuals on a single page. They are slow, so people export to Excel instead. The numbers disagree with another report or with the finance system, and once trust is lost it is very hard to regain. Or they answer questions nobody is asking, because they were designed around available data rather than decisions.",
+          "Power BI reports get used when they answer specific questions for a specific audience, load quickly and show numbers people trust. Most unused reports fail on one of those points. They try to serve everyone, with dozens of visuals on a single page. They are slow, so people export to Excel instead. Their numbers disagree with another report or the finance system, and lost trust is hard to regain. Or they answer questions nobody is asking, because they were designed around available data rather than decisions.",
           "Power BI makes it easy to build visuals quickly, which is a strength and a trap. Without some discipline, an organisation can accumulate hundreds of overlapping reports, each with its own logic. The fix is not more dashboards. It is a clearer link between reports and decisions, a shared data model and a little product thinking applied to analytics. Fewer, better reports nearly always beat more of them.",
         ],
       },
@@ -550,7 +609,7 @@ export const articles: Article[] = [
         heading: "Get the model and governance right",
         paragraphs: [
           "Behind every fast, trustworthy report is a good data model. Microsoft's own guidance recommends a star schema: fact tables of events such as sales or production runs, surrounded by dimension tables such as customer, product and date. This keeps measures simple, queries fast and definitions consistent. Build shared semantic models that many reports use, and certify the ones that represent official figures.",
-          "Plan governance from the start: workspaces for development, testing and production, row-level security where people should see only their own region or customers, and a deployment process for changes. Use the built-in usage metrics to see which reports are opened and by whom, and talk to users regularly. Helios BI specialists set up this structure in Power BI projects so self-service can grow without the numbers drifting apart.",
+          "Plan governance from the start: workspaces for development, testing and production, row-level security where people should see only their own region or customers, and a deployment process for changes. Use the built-in usage metrics to see which reports are opened and by whom, and talk to users regularly. Helios Solutions BI specialists set up this structure in Power BI projects so self-service can grow without the numbers drifting apart.",
         ],
       },
     ],
@@ -565,6 +624,12 @@ export const articles: Article[] = [
     topic: "cloud-computing",
     extraTopics: ["green-software"],
     date: "2025-04-15",
+    updated: "2026-12-16",
+    seo: {
+      title: "Cloud computing trends for European firms",
+      description:
+        "The cloud trends that matter for European businesses: data sovereignty, FinOps, AI workloads, sustainability reporting, the EU Data Act and NIS2.",
+    },
     readMins: 6,
     excerpt:
       "Sovereignty, cost discipline, AI workloads and new EU rules are reshaping how European businesses use the cloud. Here are the trends worth acting on, and what each means in practice.",
@@ -580,7 +645,7 @@ export const articles: Article[] = [
         id: "sovereignty-and-regulation",
         heading: "Sovereignty and regulation move centre stage",
         paragraphs: [
-          "European organisations increasingly ask not only whether data is stored in the EU, but who can access it and under which laws. Major providers have responded with EU data boundary commitments and sovereign cloud offerings, and European providers have grown alongside them. For regulated sectors and public bodies, these options are now part of the standard shortlist rather than a special request.",
+          "The cloud trends that matter most for European businesses are data sovereignty, cost management through FinOps, AI workloads, sustainability reporting and new EU rules such as the Data Act and NIS2. Sovereignty comes first for many: organisations now ask not only whether data is stored in the EU, but who can access it and under which laws. Major providers have responded with EU data boundary commitments and sovereign cloud offerings, and European providers have grown alongside them. For regulated sectors and public bodies, these options are now on the standard shortlist.",
           "Regulation is adding weight. The Data Act, applicable from September 2025, requires providers of data processing services to remove obstacles to switching and to phase out switching charges. NIS2 widens cybersecurity obligations to many more sectors and makes management accountable for risk measures, including those affecting cloud suppliers. Both reward architectures that are portable, well documented and observable. Documented exit plans for critical services are becoming a sensible norm rather than a paper exercise.",
         ],
       },
@@ -606,7 +671,7 @@ export const articles: Article[] = [
         heading: "What to do about it",
         paragraphs: [
           "Review your cloud estate against three questions. Do you know where your sensitive data is, who can access it and how you would move it if needed? Can you attribute your cloud spend to products and teams? Are you ready to support AI workloads with the right governance? Gaps in any of these are a better starting point for planning than a list of new services.",
-          "Then act incrementally: tag resources and publish cost reports, document data flows and exit options for critical systems, and set up a governed way to use AI services. Helios cloud engineers help clients with these steps on AWS and Azure, including EU-region deployments for clients who need data to stay in Europe. Each of these steps is modest on its own, but together they leave you far better placed for whatever the next round of regulation brings.",
+          "Then act incrementally: tag resources and publish cost reports, document data flows and exit options for critical systems, and set up a governed way to use AI services. Helios Solutions cloud engineers help clients with these steps on AWS and Azure, including EU-region deployments for clients who need data to stay in Europe. Each of these steps is modest on its own, but together they leave you far better placed for whatever the next round of regulation brings.",
         ],
       },
     ],
@@ -622,6 +687,12 @@ export const articles: Article[] = [
     topic: "cloud-computing",
     extraTopics: ["ai-machine-learning"],
     date: "2024-11-12",
+    updated: "2026-12-16",
+    seo: {
+      title: "AI and machine learning in the cloud",
+      description:
+        "Three ways to use AI and ML in the cloud: ready-made AI services, managed ML platforms and hosted foundation models, plus the cost and data risks to manage.",
+    },
     readMins: 5,
     excerpt:
       "Cloud platforms put AI and machine learning within reach of businesses without data science departments. This article explains the three main ways to use them and how to avoid the common pitfalls.",
@@ -637,7 +708,7 @@ export const articles: Article[] = [
         id: "three-ways",
         heading: "Three ways to use AI in the cloud",
         paragraphs: [
-          "The first is ready-made AI services. AWS, Azure and Google Cloud offer APIs for tasks such as extracting fields from invoices, transcribing speech, translating text, detecting objects in images and analysing sentiment. You send data and receive results, with no model to train. For common tasks these services are accurate, inexpensive at moderate volumes and can be integrated in days rather than months.",
+          "Businesses can use AI and ML in the cloud in three ways: ready-made AI services through APIs, managed machine learning platforms for custom models, and hosted foundation models for generative AI. The first is the simplest. AWS, Azure and Google Cloud offer APIs that extract fields from invoices, transcribe speech, translate text, detect objects in images and analyse sentiment, with no model to train. For common tasks these services are accurate, inexpensive at moderate volumes and can be integrated in days rather than months.",
           "The second is managed machine learning platforms such as Amazon SageMaker, Azure Machine Learning and Vertex AI. They provide notebooks, training infrastructure, model registries and deployment endpoints, so a data team can build custom models on its own data without running servers. The third is hosted foundation models, the large language and image models available through services such as Amazon Bedrock and Azure OpenAI, which can be prompted, grounded with your data or fine-tuned.",
         ],
       },
@@ -656,7 +727,7 @@ export const articles: Article[] = [
         paragraphs: [
           "Cost can surprise. Training jobs left running, endpoints sized for peak load around the clock and high-volume calls to large language models all add up quickly. Set budgets and alerts, use serverless or autoscaling endpoints where possible and estimate cost per transaction before scaling. Data handling needs equal care: know where data is processed, whether it is retained by the provider and who can access it.",
           "Models also degrade. The data they see in production drifts away from the data they were trained on, and accuracy falls without anyone noticing. MLOps practices address this: version data and models, automate training and deployment pipelines, monitor inputs and predictions, and retrain on a schedule or when drift is detected. The cloud providers' well-architected guidance for machine learning covers these practices in detail.",
-          "Helios cloud and data engineers often start with a short proof of value on a client's own data, using managed services to keep the build small. If the results justify it, we then put the monitoring, security and cost controls in place before the solution scales. That order keeps early spending small and ensures that what scales is something the business has already seen working on its own data.",
+          "Helios Solutions cloud and data engineers often start with a short proof of value on a client's own data, using managed services to keep the build small. If the results justify it, we then put the monitoring, security and cost controls in place before the solution scales. That order keeps early spending small and ensures that what scales is something the business has already seen working on its own data.",
         ],
       },
     ],
@@ -671,6 +742,12 @@ export const articles: Article[] = [
     topic: "devops-mlops",
     extraTopics: ["cloud-computing"],
     date: "2024-09-24",
+    updated: "2026-12-16",
+    seo: {
+      title: "Kubernetes security: layers and controls",
+      description:
+        "What Kubernetes security covers, from the four Cs to RBAC, network policies, Pod Security Standards, secrets and image scanning, and how to make it routine.",
+    },
     readMins: 5,
     excerpt:
       "Kubernetes runs a large share of modern applications, and its flexibility makes it easy to misconfigure. This article explains Kubernetes security in layers and lists the controls every team should have in place.",
@@ -686,7 +763,7 @@ export const articles: Article[] = [
         id: "layers",
         heading: "Thinking in layers",
         paragraphs: [
-          "The Kubernetes documentation describes security in layers, often summarised as the four Cs: cloud, cluster, container and code. Each layer depends on the one beneath it. A perfectly configured application cannot protect itself if the cluster's control plane is exposed to the internet, and a hardened cluster offers little protection if the container image includes a vulnerable library with a known exploit.",
+          "Kubernetes security is the practice of protecting a cluster, its workloads and its supply chain with layered controls across infrastructure, cluster configuration, containers and application code. The Kubernetes documentation summarises these layers as the four Cs: cloud, cluster, container and code. Each layer depends on the one beneath it. A well-configured application cannot protect itself if the control plane is exposed to the internet, and a hardened cluster offers little protection if a container image includes a library with a known exploit.",
           "This layered view helps teams divide responsibility. With a managed service such as Amazon EKS, Azure AKS or Google GKE, the provider secures much of the control plane, but configuration of access, networking, workloads and nodes remains with you. Being clear about this shared responsibility model is the first step, because the gaps between teams and providers are where problems usually hide.",
         ],
       },
@@ -712,7 +789,7 @@ export const articles: Article[] = [
         heading: "Making security routine",
         paragraphs: [
           "Security that depends on people remembering steps will fail eventually. Put cluster configuration in code, review it like application code and apply it through a pipeline. Benchmark clusters regularly against the CIS Kubernetes Benchmark and the hardening guidance published by the NSA and CISA, and track findings to closure. Run periodic exercises: what happens if a service account token is leaked?",
-          "Helios cloud engineers apply these controls as a baseline when building or reviewing Kubernetes platforms for clients. The goal is a cluster where the secure way to deploy is also the easiest way, so product teams do not have to choose between shipping quickly and staying safe. Regular reviews then confirm that the controls are still in place as the platform and the teams using it grow.",
+          "Helios Solutions cloud engineers apply these controls as a baseline when building or reviewing Kubernetes platforms for clients. The goal is a cluster where the secure way to deploy is also the easiest way, so product teams do not have to choose between shipping quickly and staying safe. Regular reviews then confirm that the controls are still in place as the platform and the teams using it grow.",
         ],
       },
     ],
@@ -728,6 +805,12 @@ export const articles: Article[] = [
     topic: "green-software",
     extraTopics: ["cloud-computing"],
     date: "2022-08-30",
+    updated: "2026-12-16",
+    seo: {
+      title: "Green coding for a greener cloud",
+      description:
+        "What green coding is, why software has a carbon footprint, and how right-sizing, efficient architecture and the Software Carbon Intensity spec cut emissions.",
+    },
     readMins: 5,
     excerpt:
       "Every line of code consumes energy when it runs. Green coding is about writing and running software so it does the same job with less, and it usually saves money too.",
@@ -743,7 +826,7 @@ export const articles: Article[] = [
         id: "why-software-emissions",
         heading: "Why software has a carbon footprint",
         paragraphs: [
-          "Software does not burn fuel, but the hardware it runs on draws electricity, and manufacturing that hardware has its own emissions. Data centres, networks and end-user devices all contribute. As more business moves to the cloud, the footprint shifts from office server rooms to provider data centres, but it does not disappear. The way software is designed and operated decides how much of that capacity it needs.",
+          "Green coding is the practice of designing, writing and running software so that it uses less energy and hardware for the same result, which reduces its carbon emissions. Software has a footprint because the hardware it runs on draws electricity, and manufacturing that hardware has its own emissions. Data centres, networks and end-user devices all contribute. Moving to the cloud shifts the footprint from office server rooms to provider data centres, but it does not disappear: design and operation decide how much capacity software needs.",
           "Engineers influence this more than they might think. An inefficient query run millions of times a day, a service sized for a peak that never comes or a test environment left running every weekend all consume energy for no benefit. Because cloud bills track resource use closely, reducing waste often lowers costs at the same time, which makes the business case straightforward.",
         ],
       },
@@ -762,7 +845,7 @@ export const articles: Article[] = [
         heading: "Measuring progress",
         paragraphs: [
           "What is not measured tends not to improve. The Green Software Foundation's Software Carbon Intensity specification defines a rate of carbon emissions per functional unit, such as per user or per transaction, combining energy use, the carbon intensity of electricity and embodied hardware emissions. Measuring per unit of work rather than in total means growth does not hide efficiency gains.",
-          "Cloud providers also publish carbon footprint tools, and their well-architected frameworks now include sustainability guidance. Start with rough estimates rather than waiting for perfect data, choose one or two services to improve and track them over time. Helios engineers include efficiency in architecture and code reviews, treating it as a quality attribute alongside performance and reliability. Small, steady improvements add up across a large estate.",
+          "Cloud providers also publish carbon footprint tools, and their well-architected frameworks now include sustainability guidance. Start with rough estimates rather than waiting for perfect data, choose one or two services to improve and track them over time. Helios Solutions engineers include efficiency in architecture and code reviews, treating it as a quality attribute alongside performance and reliability. Small, steady improvements add up across a large estate.",
         ],
       },
     ],
@@ -778,6 +861,12 @@ export const articles: Article[] = [
     topic: "software-architecture",
     extraTopics: ["cloud-computing"],
     date: "2025-05-13",
+    updated: "2026-12-16",
+    seo: {
+      title: "Legacy modernisation without a rewrite",
+      description:
+        "How to modernise legacy applications step by step with the strangler fig pattern and automated tests, keeping the business running instead of risking a rewrite.",
+    },
     readMins: 5,
     excerpt:
       "Full rewrites of legacy systems are slow, risky and often fail. This guide explains how to modernise step by step, keeping the business running while the old system is gradually replaced.",
@@ -794,7 +883,7 @@ export const articles: Article[] = [
         id: "why-rewrites-fail",
         heading: "Why big-bang rewrites so often fail",
         paragraphs: [
-          "The appeal of a rewrite is easy to understand. The old system is hard to change, built on an unsupported stack and understood by few people. Starting again promises a clean design. In practice, rewrites take longer than planned because the old system encodes years of business rules that nobody documented. Meanwhile the business keeps asking for changes, which must be made twice or postponed.",
+          "The safest way to modernise a legacy application is incrementally: replace it piece by piece while it keeps running, rather than rewriting it in one go. The appeal of a rewrite is easy to understand. The old system is hard to change, built on an unsupported stack and understood by few people. In practice, rewrites take longer than planned because the old system encodes years of undocumented business rules, and meanwhile the business keeps asking for changes that must be made twice or postponed.",
           "When the new system finally launches, it often lacks features users depended on and introduces new defects, all at once. The risk is concentrated in a single cut-over. Incremental modernisation spreads that risk across many smaller releases, each of which can be tested, measured and rolled back. It also delivers value along the way rather than only at the end.",
         ],
       },
@@ -820,7 +909,7 @@ export const articles: Article[] = [
         heading: "Planning the moves",
         paragraphs: [
           "Not every component needs the same treatment. Some can be rehosted on cloud infrastructure with minimal change, some replatformed onto managed services, some refactored, some replaced with off-the-shelf software and some retired. Assess each part of the system against business value, technical condition and risk, then choose the move that gives the best return for that part. A single system may well use four or five of these moves.",
-          "Sequence the work so every release leaves the system in a working, supportable state. Keep a visible map of what has moved and what remains, and agree criteria for switching off each legacy piece. Helios engineers have modernised systems this way for clients moving off end-of-life stacks, keeping the business running throughout and handing over a system the client's own team can maintain.",
+          "Sequence the work so every release leaves the system in a working, supportable state. Keep a visible map of what has moved and what remains, and agree criteria for switching off each legacy piece. Helios Solutions engineers have modernised systems this way for clients moving off end-of-life stacks, keeping the business running throughout and handing over a system the client's own team can maintain.",
         ],
       },
     ],
@@ -834,6 +923,12 @@ export const articles: Article[] = [
     title: "Architecture decisions that age well",
     topic: "software-architecture",
     date: "2024-06-18",
+    updated: "2026-12-16",
+    seo: {
+      title: "Architecture decisions that age well",
+      description:
+        "Which software architecture decisions are costly to reverse, how quality requirements drive them, and how architecture decision records preserve reasoning.",
+    },
     readMins: 5,
     excerpt:
       "Some technical choices are cheap to change and some shape a system for a decade. This guide explains how to tell them apart and how to make the expensive ones well.",
@@ -850,7 +945,7 @@ export const articles: Article[] = [
         id: "which-decisions-matter",
         heading: "Which decisions are architectural",
         paragraphs: [
-          "Not every technical choice deserves a long debate. Choosing a logging library or a test framework can be changed later at modest cost. Architectural decisions are different: they are expensive to reverse once a system is built on them. Examples include splitting into services or keeping a modular monolith, choosing synchronous or event-driven communication, selecting a primary database and deciding where business rules live.",
+          "Architecture decisions age well when they are driven by explicit quality requirements such as performance, security and changeability, and when the reasoning is written down. Not every technical choice is architectural: a logging library or test framework can be changed later at modest cost. Architectural decisions are expensive to reverse once a system is built on them, such as splitting into services or keeping a modular monolith, choosing synchronous or event-driven communication, selecting a primary database and deciding where business rules live.",
           "A useful test is to ask what it would cost to change the decision in two years. If the answer is weeks of rework across many components, treat it as architectural and give it proper thought. If it is a day's work in one place, decide quickly and move on. Spending time where it matters is itself an architectural skill.",
         ],
       },
@@ -869,7 +964,7 @@ export const articles: Article[] = [
         heading: "Recording decisions so they survive",
         paragraphs: [
           "Teams change and memories fade. Two years later, nobody remembers why a message queue was chosen or why a service owns a particular table, so the decision is either blindly preserved or carelessly reversed. Architecture decision records, popularised by Michael Nygard, solve this cheaply. Each is a short document with the context, the decision, the alternatives considered and the consequences.",
-          "Keep them in the code repository next to the system they describe, number them and never delete them; supersede them with new records when decisions change. Reviewing open decisions periodically keeps the architecture honest. Helios architects use decision records on client projects, which also makes handovers between our teams and clients' in-house engineers much smoother. A new engineer can read the records in an afternoon and understand why the system looks the way it does.",
+          "Keep them in the code repository next to the system they describe, number them and never delete them; supersede them with new records when decisions change. Reviewing open decisions periodically keeps the architecture honest. Helios Solutions architects use decision records on client projects, which also makes handovers between our teams and clients' in-house engineers much smoother. A new engineer can read the records in an afternoon and understand why the system looks the way it does.",
         ],
       },
     ],
@@ -885,6 +980,11 @@ export const articles: Article[] = [
     topic: "software-architecture",
     extraTopics: ["web-development"],
     date: "2024-08-06",
+    seo: {
+      title: "API design for systems that need to last",
+      description:
+        "How to design APIs that last: contract-first design with OpenAPI, consistent naming and errors, clear versioning and protection against OWASP API Top 10 risks.",
+    },
     readMins: 4,
     excerpt:
       "APIs outlive the code behind them and become contracts with partners, apps and other teams. This guide covers the design choices that keep an API useful, secure and stable for years.",
@@ -919,7 +1019,7 @@ export const articles: Article[] = [
         heading: "Security built into the design",
         paragraphs: [
           "The OWASP API Security Top 10 lists the most common API risks. At the top is broken object-level authorisation: an endpoint checks that a user is logged in but not that they may access the specific record requested. Every request that takes an identifier must check ownership or permission. Other frequent issues include exposing more data than needed, missing rate limits and weak authentication.",
-          "Use established standards rather than custom schemes: OAuth 2.0 and OpenID Connect for authorisation and identity, TLS everywhere and short-lived tokens. Return only the fields a consumer needs. Log access in a way that supports investigation without recording sensitive data. Helios engineers include these checks in API reviews and automated tests, because security flaws in an API are as permanent as its contract unless they are caught early.",
+          "Use established standards rather than custom schemes: OAuth 2.0 and OpenID Connect for authorisation and identity, TLS everywhere and short-lived tokens. Return only the fields a consumer needs. Log access in a way that supports investigation without recording sensitive data. Helios Solutions engineers include these checks in API reviews and automated tests, because security flaws in an API are as permanent as its contract unless they are caught early.",
         ],
       },
     ],
@@ -934,6 +1034,11 @@ export const articles: Article[] = [
     title: "Modern delivery and DevOps: a practical guide",
     topic: "devops-mlops",
     date: "2025-01-21",
+    seo: {
+      title: "DevOps and modern delivery guide",
+      description:
+        "A practical DevOps guide: what DevOps really means, the four DORA measures of delivery performance, and the practices that make small, frequent releases safe.",
+    },
     readMins: 5,
     excerpt:
       "DevOps is not a team or a tool but a way of delivering software in small, safe, frequent steps. This guide explains the practices that matter and how to measure whether they are working.",
@@ -976,7 +1081,7 @@ export const articles: Article[] = [
         heading: "Where to start",
         paragraphs: [
           "Find the biggest source of delay or failure in your current delivery process and fix that first. For many teams it is manual testing before release, followed by manual deployment steps and inconsistent environments. Automating the path from commit to a test environment usually gives the quickest visible gain and builds confidence for further steps. Then move on to the next constraint and repeat.",
-          "Change culture alongside tools. Give teams ownership of their services in production, make it safe to report problems and invest in the platform that makes good practice the easy path. Helios cloud engineers set up pipelines and environments with these practices for client products and for our own dedicated teams, and we track the DORA measures to show progress. Progress is then visible to everyone, not just the engineers.",
+          "Change culture alongside tools. Give teams ownership of their services in production, make it safe to report problems and invest in the platform that makes good practice the easy path. Helios Solutions cloud engineers set up pipelines and environments with these practices for client products and for our own dedicated teams, and we track the DORA measures to show progress. Progress is then visible to everyone, not just the engineers.",
         ],
       },
     ],
@@ -990,6 +1095,11 @@ export const articles: Article[] = [
     title: "Quality assurance inside the CI/CD pipeline",
     topic: "devops-mlops",
     date: "2025-03-04",
+    seo: {
+      title: "Quality assurance in CI/CD pipelines",
+      description:
+        "How to build quality assurance into a CI/CD pipeline: automated checks on every change, a balanced test suite and the evolving role of testers in fast delivery.",
+    },
     readMins: 4,
     excerpt:
       "When teams release daily, quality cannot be a phase at the end. This guide explains how to build testing into the pipeline so every change is checked quickly and automatically.",
@@ -1024,7 +1134,7 @@ export const articles: Article[] = [
         heading: "The changing role of testers",
         paragraphs: [
           "Automation does not remove the need for testing expertise; it changes how it is used. Testers design test strategies around risk, decide what to automate and at which level, build and maintain automated suites and spend their manual effort on exploratory testing, where human curiosity finds problems no script would. They also champion testability, pushing for designs that are easy to check.",
-          "Professional frameworks such as the ISTQB syllabus reflect this shift, covering testing in agile and DevOps contexts. Helios QA engineers work inside delivery teams rather than as a separate gate, automating API, web and mobile tests in the client's pipeline and reporting on quality trends so product owners can make informed release decisions. This keeps testing close to the people who make product decisions.",
+          "Professional frameworks such as the ISTQB syllabus reflect this shift, covering testing in agile and DevOps contexts. Helios Solutions QA engineers work inside delivery teams rather than as a separate gate, automating API, web and mobile tests in the client's pipeline and reporting on quality trends so product owners can make informed release decisions. This keeps testing close to the people who make product decisions.",
         ],
       },
     ],
@@ -1040,6 +1150,12 @@ export const articles: Article[] = [
     topic: "outsourcing-dedicated-teams",
     extraTopics: ["digital-transformation"],
     date: "2024-03-12",
+    updated: "2026-12-16",
+    seo: {
+      title: "Choosing a software outsourcing partner",
+      description:
+        "How to choose a software outsourcing partner: what to assess beyond hourly rates, GDPR terms for EU companies, and why to start with a paid pilot.",
+    },
     readMins: 6,
     excerpt:
       "A good outsourcing partner extends your team; a poor one adds cost and rework. This guide sets out what to check before you sign, from engineering practice to data protection.",
@@ -1056,7 +1172,7 @@ export const articles: Article[] = [
         id: "define-what-you-need",
         heading: "Define what you need first",
         paragraphs: [
-          "Outsourcing covers very different arrangements. A fixed-scope project hands a defined deliverable to a partner. A dedicated team adds engineers who work as part of your organisation, under your direction, for an extended period. Staff augmentation fills specific roles. Each suits different situations, and confusion about which one you are buying is a common cause of disappointment on both sides.",
+          "Choose a software outsourcing partner on evidence of engineering quality, communication, team stability and security, not on hourly rate alone, and start by defining what you are buying. A fixed-scope project hands a defined deliverable to a partner. A dedicated team adds engineers who work as part of your organisation, under your direction, for an extended period. Staff augmentation fills specific roles. Confusion about which one you are buying is a common cause of disappointment on both sides.",
           "Write down the outcome you want, the skills needed, how much direction you will provide and how long the work is likely to last. Be honest about your own capacity to manage an external team. A partner can bring project management and technical leadership, but someone on your side still needs to own priorities and be available to make decisions.",
         ],
       },
@@ -1083,7 +1199,7 @@ export const articles: Article[] = [
         heading: "Start with a pilot",
         paragraphs: [
           "Before committing to a long engagement, run a short paid pilot with the people who would actually do the work. Choose a real piece of work with clear acceptance criteria. Observe how the team asks questions, handles ambiguity, reports progress and responds to feedback. The pilot tells you far more than any proposal or presentation can. Agree in advance how you will judge the pilot.",
-          "Helios encourages prospective clients to start this way. It lets both sides check fit before scaling, and it gives the team a head start on understanding the client's systems and ways of working. If the fit is wrong, both sides learn that at modest cost and can part on good terms. If it is right, the pilot work becomes the foundation of the longer engagement, with relationships, conventions and context already in place.",
+          "Helios Solutions encourages prospective clients to start this way. It lets both sides check fit before scaling, and it gives the team a head start on understanding the client's systems and ways of working. If the fit is wrong, both sides learn that at modest cost and can part on good terms. If it is right, the pilot work becomes the foundation of the longer engagement, with relationships, conventions and context already in place.",
         ],
       },
     ],
@@ -1098,6 +1214,12 @@ export const articles: Article[] = [
     title: "Running a remote engineering team across time zones",
     topic: "outsourcing-dedicated-teams",
     date: "2024-10-08",
+    updated: "2026-12-16",
+    seo: {
+      title: "Running remote teams across time zones",
+      description:
+        "How to run a remote engineering team across time zones: designing for overlap between Europe and India, writing things down, clear ownership and building trust.",
+    },
     readMins: 4,
     excerpt:
       "Distributed teams work when communication is deliberate and work is designed for handovers. Here is what we have learned about running engineering teams across European and Indian time zones.",
@@ -1114,7 +1236,7 @@ export const articles: Article[] = [
         id: "design-for-overlap",
         heading: "Design the day around overlap",
         paragraphs: [
-          "Time zones are a constraint to design around, not a problem to wish away. Between Central Europe and India the difference is three and a half to four and a half hours depending on the season, which leaves a healthy overlap in the European morning and Indian afternoon. Use that window for the conversations that need real-time discussion: stand-ups, planning, design reviews and unblocking.",
+          "A remote engineering team across time zones works best with a few hours of daily overlap for live discussion and written, asynchronous communication for everything else. Between Central Europe and India the difference is three and a half to four and a half hours depending on the season, which leaves a healthy overlap in the European morning and Indian afternoon. Use that window for conversations that need real-time discussion: stand-ups, planning, design reviews and unblocking.",
           "Protect the rest of the day for focused work. A team that spends its whole overlap in meetings has no time left to build anything. Agree core hours, keep recurring meetings short and purposeful and move status updates into written form. Larger gaps, such as with North American clients, need more deliberate handovers and greater reliance on written communication. Rotate meeting times fairly when the overlap is short.",
         ],
       },
@@ -1132,7 +1254,7 @@ export const articles: Article[] = [
         heading: "Ownership, trust and team design",
         paragraphs: [
           "Give remote team members ownership of meaningful pieces of work, not just a queue of small tasks. Teams that own a component or a stream of features make better decisions, need less supervision and stay motivated. Team Topologies, by Skelton and Pais, offers a useful way to think about team boundaries and interaction modes so that dependencies between locations are minimised.",
-          "Trust grows from reliability and from knowing each other as people. Video calls with cameras on, informal conversations and celebrating results together all help. Nothing quite replaces meeting in person, so plan visits in both directions, especially at the start of an engagement. Helios plans its dedicated teams around these principles: a named lead on each side, written handovers and time in person where it helps, which keeps communication direct and accountability clear.",
+          "Trust grows from reliability and from knowing each other as people. Video calls with cameras on, informal conversations and celebrating results together all help. Nothing quite replaces meeting in person, so plan visits in both directions, especially at the start of an engagement. Helios Solutions plans its dedicated teams around these principles: a named lead on each side, written handovers and time in person where it helps, which keeps communication direct and accountability clear.",
         ],
       },
     ],
@@ -1146,6 +1268,12 @@ export const articles: Article[] = [
     title: "Building an IT strategy roadmap that survives contact with reality",
     topic: "digital-transformation",
     date: "2025-02-11",
+    updated: "2026-12-16",
+    seo: {
+      title: "How to build an IT strategy roadmap",
+      description:
+        "How to build an IT strategy roadmap that holds up: start from business goals, assess the current estate honestly, plan to real capacity and review it regularly.",
+    },
     readMins: 4,
     excerpt:
       "Most IT roadmaps are out of date within months. This guide explains how to build one that links technology to business goals, stays honest about capacity and adapts as things change.",
@@ -1162,7 +1290,7 @@ export const articles: Article[] = [
         id: "start-with-business",
         heading: "Start with the business, not the technology",
         paragraphs: [
-          "A roadmap that starts with technology, such as moving to the cloud or adopting AI, tends to become a list of projects looking for a purpose. Start instead with the business strategy: where the organisation wants to grow, which costs it must reduce, which risks keep the board awake and what customers are asking for. Then ask what technology must change to support each of those goals.",
+          "An IT strategy roadmap survives contact with reality when it starts from business goals, plans around real capacity and is reviewed regularly. A roadmap that starts with technology, such as moving to the cloud or adopting AI, tends to become a list of projects looking for a purpose. Start instead with the business strategy: where the organisation wants to grow, which costs it must reduce, which risks keep the board awake and what customers are asking for. Then ask what technology must change to support each goal.",
           "Translate goals into outcomes that can be measured, such as order processing time, system availability, cost per transaction or time to launch a new product. These outcomes become the yardstick for prioritising initiatives and for judging later whether the roadmap delivered. They also give non-technical leaders a way to engage with the plan. They also stop the roadmap from being judged purely on whether projects finished on time.",
         ],
       },
@@ -1180,7 +1308,7 @@ export const articles: Article[] = [
         heading: "Make the roadmap adaptable",
         paragraphs: [
           "Structure the roadmap in horizons: firm commitments for the next quarter or two, planned initiatives for the following year and intentions beyond that. Detail decreases with distance, because the further out you plan, the more will change. Express items as outcomes rather than solutions where possible, so teams have room to find the best way to achieve them. A roadmap that describes outcomes ages much better than one that lists tools.",
-          "Be realistic about capacity. Every roadmap competes with day-to-day support, incidents and unplanned requests. Reserve capacity for these and for reducing technical debt. Review the roadmap regularly with business stakeholders, measure progress against the outcomes and adjust openly. Helios consultants help clients build roadmaps in this way, combining an independent technical assessment with practical sequencing that fits the client's capacity and budget.",
+          "Be realistic about capacity. Every roadmap competes with day-to-day support, incidents and unplanned requests. Reserve capacity for these and for reducing technical debt. Review the roadmap regularly with business stakeholders, measure progress against the outcomes and adjust openly. Helios Solutions consultants help clients build roadmaps in this way, combining an independent technical assessment with practical sequencing that fits the client's capacity and budget.",
         ],
       },
     ],
@@ -1195,6 +1323,12 @@ export const articles: Article[] = [
     topic: "digital-transformation",
     extraTopics: ["data-analytics-bi"],
     date: "2025-08-26",
+    updated: "2026-12-16",
+    seo: {
+      title: "Planning digital transformation in steps",
+      description:
+        "How to plan digital transformation in measurable steps: define outcomes in numbers you track, deliver small initiatives with owners and invest in adoption.",
+    },
     readMins: 4,
     excerpt:
       "Large transformation programmes often promise much and deliver little. This guide explains how to break transformation into measurable steps that pay back along the way.",
@@ -1211,7 +1345,7 @@ export const articles: Article[] = [
         id: "define-outcomes",
         heading: "Define transformation by outcomes",
         paragraphs: [
-          "Digital transformation means very different things to different organisations. For a manufacturer it might mean connected machines and data-driven maintenance; for a distributor, self-service ordering and automated invoicing; for a service firm, digital client onboarding. Avoid starting with a broad vision statement. Start with the specific outcomes the organisation needs, expressed in numbers it already tracks. Two or three outcomes are plenty to start with.",
+          "Plan a digital transformation as a series of small, measurable initiatives with clear owners, each tied to an outcome the organisation already tracks, rather than as one large programme. Transformation means different things to different organisations: connected machines and data-driven maintenance for a manufacturer, self-service ordering and automated invoicing for a distributor, digital client onboarding for a service firm. Avoid starting with a broad vision statement. Two or three outcomes, expressed in numbers, are plenty to start with.",
           "Good outcomes are concrete: reduce order-to-invoice time, increase the share of orders placed online, cut manual data entry in finance, shorten customer onboarding. Each gives a baseline today and a target, which turns transformation from an aspiration into something that can be managed and reported to the board. Agree the baselines with finance or operations at the start, so nobody argues later about whether the improvement was real or simply a change in how it was counted.",
         ],
       },
@@ -1229,7 +1363,7 @@ export const articles: Article[] = [
         heading: "People make or break it",
         paragraphs: [
           "Technology is the easier half of transformation. The harder half is changing how people work. John Kotter's model of leading change emphasises urgency, a guiding coalition, a clear vision and short-term wins, and these ideas remain useful. In practice, involve the people who do the work in designing the new process, explain why the change matters and give them time and training to adapt.",
-          "Expect resistance and listen to it, because it often reveals real problems with the new design. Measure adoption as well as delivery: a new system that people work around has not transformed anything. Helios consultants and engineers work alongside client teams through rollout, adjusting processes and systems based on what users actually experience. Their feedback shapes the next iteration of both, which is why adoption figures belong in every progress report.",
+          "Expect resistance and listen to it, because it often reveals real problems with the new design. Measure adoption as well as delivery: a new system that people work around has not transformed anything. Helios Solutions consultants and engineers work alongside client teams through rollout, adjusting processes and systems based on what users actually experience. Their feedback shapes the next iteration of both, which is why adoption figures belong in every progress report.",
         ],
       },
     ],
@@ -1244,6 +1378,12 @@ export const articles: Article[] = [
     topic: "ecommerce-development",
     extraTopics: ["web-development"],
     date: "2024-05-07",
+    updated: "2026-12-16",
+    seo: {
+      title: "Choosing a B2B or B2C e-commerce platform",
+      description:
+        "SaaS, open-source and headless e-commerce platforms compared for B2B and B2C, including ERP integration, B2B pricing needs and the European Accessibility Act.",
+    },
     readMins: 6,
     excerpt:
       "The right e-commerce platform depends on how you sell, what you integrate with and how much you want to customise. This guide sets out the options and the questions that settle the choice.",
@@ -1260,7 +1400,7 @@ export const articles: Article[] = [
         id: "the-options",
         heading: "The main types of platform",
         paragraphs: [
-          "SaaS platforms provide hosting, security and updates as a subscription. They are quick to launch and cheap to run for standard needs, with apps and extensions for common features. The trade-off is less control: customisation stays within what the platform allows, and costs can rise with transaction volume. They suit many B2C retailers and simpler B2B catalogues. Check the platform's roadmap and pricing terms carefully.",
+          "The main e-commerce platform options are SaaS platforms, open-source or self-hosted platforms, and headless or composable architectures; the right choice depends on how much control you need and whether you sell B2B, B2C or both. SaaS platforms provide hosting, security and updates as a subscription. They are quick to launch and cheap to run for standard needs. The trade-off is less control: customisation stays within what the platform allows, and costs can rise with transaction volume. They suit many B2C retailers and simpler B2B catalogues.",
           "Open-source and self-hosted platforms give full control over code and hosting, at the cost of responsibility for security, updates and performance. They suit businesses with complex requirements and access to development capacity. Headless and composable approaches separate the storefront from back-end services such as catalogue, cart and search, often chosen from different vendors. They offer flexibility and performance but need stronger engineering and integration skills.",
         ],
       },
@@ -1286,7 +1426,7 @@ export const articles: Article[] = [
         heading: "Making the decision",
         paragraphs: [
           "Write down your requirements in three groups: must-haves, important and nice-to-have. Shortlist two or three platforms, ask vendors or implementation partners to demonstrate your most important scenarios with your own data and talk to existing customers of a similar size. Estimate total cost of ownership over five years, including licences, hosting, development, integrations and support. Weigh the cost of switching later too, since platform changes are expensive.",
-          "Helios engineers have built and supported B2B and B2C commerce on several platform types for European retailers and manufacturers. Our advice is usually to choose the simplest platform that meets the must-haves and integrates cleanly with your core systems, then invest in the experience customers actually notice. Customisation can always be added later where it clearly pays back, but removing it from a heavily modified platform is slow and costly.",
+          "Helios Solutions engineers have built and supported B2B and B2C commerce on several platform types for European retailers and manufacturers. Our advice is usually to choose the simplest platform that meets the must-haves and integrates cleanly with your core systems, then invest in the experience customers actually notice. Customisation can always be added later where it clearly pays back, but removing it from a heavily modified platform is slow and costly.",
         ],
       },
     ],
@@ -1302,6 +1442,12 @@ export const articles: Article[] = [
     topic: "web-development",
     extraTopics: ["ecommerce-development"],
     date: "2024-12-10",
+    updated: "2026-12-16",
+    seo: {
+      title: "Web performance: what to fix first",
+      description:
+        "Which web performance fixes lift conversion first: images, JavaScript, third-party scripts and server response, measured with Core Web Vitals from real users.",
+    },
     readMins: 4,
     excerpt:
       "Slow pages lose visitors, leads and sales. This article explains how to measure web performance properly and which fixes usually give the biggest return.",
@@ -1317,7 +1463,7 @@ export const articles: Article[] = [
         id: "why-speed-matters",
         heading: "Why speed affects conversion",
         paragraphs: [
-          "Visitors judge a site within seconds. If the main content is slow to appear, if buttons do not respond promptly or if the layout jumps as images load, people leave or lose confidence. This applies to B2B buyers as much as consumers; a procurement manager comparing suppliers on a mobile phone between meetings has little patience for a slow catalogue or a form that stutters.",
+          "Fix the biggest speed problems first: oversized images, too much JavaScript, uncontrolled third-party scripts and slow server responses, measured with Core Web Vitals from real visitors. Speed matters because visitors judge a site within seconds. If the main content is slow to appear, buttons respond late or the layout jumps as images load, people leave or lose confidence. B2B buyers are no different; a procurement manager comparing suppliers on a phone between meetings has little patience for a slow catalogue.",
           "Google's Core Web Vitals give a shared language for these experiences. Largest Contentful Paint measures how quickly the main content loads, Interaction to Next Paint measures how quickly the page responds to input and Cumulative Layout Shift measures unexpected movement. Google uses page experience signals in search ranking, so performance affects how many visitors arrive as well as how many convert.",
         ],
       },
@@ -1335,7 +1481,7 @@ export const articles: Article[] = [
         heading: "What to fix first",
         paragraphs: [
           "Images are usually the quickest win: serve modern formats, size them correctly for each screen, lazy-load those below the fold and set dimensions to prevent layout shift. Next, look at JavaScript. Large bundles delay interactivity, so remove unused code, split bundles by route and defer what is not needed immediately. Server rendering or static generation can make main content appear much faster.",
-          "Third-party scripts for analytics, chat, advertising and testing often do more damage than first-party code. Audit them, remove those nobody uses and load the rest without blocking the page. Finally, improve server response times with caching and a content delivery network. Helios engineers treat Core Web Vitals and WCAG accessibility as acceptance criteria on web projects, because both directly affect whether visitors stay and act.",
+          "Third-party scripts for analytics, chat, advertising and testing often do more damage than first-party code. Audit them, remove those nobody uses and load the rest without blocking the page. Finally, improve server response times with caching and a content delivery network. Helios Solutions engineers treat Core Web Vitals and WCAG accessibility as acceptance criteria on web projects, because both directly affect whether visitors stay and act.",
         ],
       },
     ],
@@ -1351,6 +1497,11 @@ export const articles: Article[] = [
     topic: "web-development",
     extraTopics: ["software-architecture"],
     date: "2025-11-18",
+    seo: {
+      title: "Choosing a front-end framework",
+      description:
+        "How to choose a front-end framework for a long-lived product: maturity, team skills, rendering strategy and the maintenance habits that avoid a costly rewrite.",
+    },
     readMins: 4,
     excerpt:
       "Front-end frameworks come and go faster than the products built on them. This guide explains how to choose one that your team can live with for years, not just the next release.",
@@ -1385,7 +1536,7 @@ export const articles: Article[] = [
         heading: "Staying maintainable",
         paragraphs: [
           "Framework choice is only the start. Long-term health depends on habits: upgrading regularly in small steps rather than skipping several major versions, keeping the dependency list short, writing components with clear responsibilities and testing behaviour rather than implementation details. TypeScript has become a common default because it catches whole classes of errors and makes large codebases easier to change. Agree these habits as a team and check them in code review.",
-          "Lean on web standards wherever possible. Semantic HTML, modern CSS and browser APIs, documented on MDN, outlast any framework and are accessible by default when used properly. Helios engineers build with these principles in mind, so clients inherit front ends that new developers can understand and that can be upgraded without a rewrite. When the next framework shift comes, a front end built on standards is far easier to migrate piece by piece.",
+          "Lean on web standards wherever possible. Semantic HTML, modern CSS and browser APIs, documented on MDN, outlast any framework and are accessible by default when used properly. Helios Solutions engineers build with these principles in mind, so clients inherit front ends that new developers can understand and that can be upgraded without a rewrite. When the next framework shift comes, a front end built on standards is far easier to migrate piece by piece.",
         ],
       },
     ],
@@ -1401,6 +1552,12 @@ export const articles: Article[] = [
     topic: "mobile-app-development",
     extraTopics: ["ux-ui-design"],
     date: "2025-07-01",
+    updated: "2026-12-16",
+    seo: {
+      title: "Native vs cross-platform mobile apps",
+      description:
+        "Native or cross-platform mobile development? How Swift, Kotlin, Flutter and React Native compare on cost, features and performance, and when each one fits.",
+    },
     readMins: 5,
     excerpt:
       "Native apps give the best platform fit; cross-platform frameworks share code across iOS and Android. This article explains the trade-offs and how to decide for your product.",
@@ -1416,7 +1573,7 @@ export const articles: Article[] = [
         id: "the-options",
         heading: "The options explained",
         paragraphs: [
-          "Native apps are built with each platform's own tools: Swift and SwiftUI for iOS, Kotlin and Jetpack Compose for Android. They have direct access to every platform feature as soon as it is released and follow platform conventions naturally. The cost is two codebases, often two teams, and the effort of keeping features and releases in step. For some products, that duplication is a price worth paying.",
+          "Cross-platform development suits most business and consumer apps, while native development is still the better choice for apps that depend on the latest platform features, demanding graphics or deep hardware integration. Native apps are built with each platform's own tools: Swift and SwiftUI for iOS, Kotlin and Jetpack Compose for Android. They get every platform feature as soon as it is released and follow platform conventions naturally. The cost is two codebases, often two teams, and the effort of keeping features and releases in step.",
           "Cross-platform frameworks let one codebase target both platforms. Flutter renders its own interface and uses the Dart language. React Native uses JavaScript or TypeScript and maps to native components, which suits teams with web experience. Kotlin Multiplatform shares business logic while keeping native interfaces. Each has matured considerably and powers widely used apps. The choice between them depends more on your team and product than on raw capability.",
         ],
       },
@@ -1435,7 +1592,7 @@ export const articles: Article[] = [
         heading: "What matters beyond the framework",
         paragraphs: [
           "Users judge apps on experience, not technology. Follow Apple's Human Interface Guidelines and Google's Material Design where they matter, even in cross-platform apps, so the app feels at home on each device. Design for poor connectivity with offline support and sensible syncing. Treat accessibility as a requirement: support dynamic text sizes, screen readers and sufficient contrast. These details shape store ratings more than any framework choice.",
-          "Plan release and support from the start: automated builds, crash reporting, analytics with consent and a routine for testing on new OS versions before they reach users. Helios builds native and cross-platform apps, including healthcare apps that connect to medical devices, and we usually recommend the approach after a short technical discovery of the product's must-have features. That way the decision rests on evidence rather than preference.",
+          "Plan release and support from the start: automated builds, crash reporting, analytics with consent and a routine for testing on new OS versions before they reach users. Helios Solutions builds native and cross-platform apps, including healthcare apps that connect to medical devices, and we usually recommend the approach after a short technical discovery of the product's must-have features. That way the decision rests on evidence rather than preference.",
         ],
       },
     ],
@@ -1450,6 +1607,12 @@ export const articles: Article[] = [
     topic: "ux-ui-design",
     extraTopics: ["web-development"],
     date: "2024-07-16",
+    updated: "2026-12-16",
+    seo: {
+      title: "B2B UX research on a small budget",
+      description:
+        "How to run UX research for B2B products on a small budget: user interviews, five-user usability tests, support ticket analysis and reaching buyers and users.",
+    },
     readMins: 5,
     excerpt:
       "B2B products are often designed on assumptions because research seems expensive. It does not have to be. Here is how to learn from real users with modest time and money.",
@@ -1465,7 +1628,7 @@ export const articles: Article[] = [
         id: "why-b2b-is-different",
         heading: "Why B2B research is different",
         paragraphs: [
-          "B2B products often serve several roles at once. The person who signs the contract, the administrator who configures the system and the operator who uses it all day have different goals. Workflows are complex, domain knowledge is deep and users may have no choice about using the product, so they rarely complain through obvious channels. They simply work around it, often in spreadsheets.",
+          "B2B UX research on a small budget can rely on a few user interviews, simple usability tests with around five users and analysis of data you already hold, such as support tickets. B2B products need it because they serve several roles at once: the person who signs the contract, the administrator who configures the system and the operator who uses it all day. Users may have no choice about the product, so they rarely complain. They work around it, often in spreadsheets.",
           "Recruiting users can also seem hard, because they are busy professionals at client organisations. In practice, existing customers are frequently willing to help when they see it will make their work easier. Account managers, support teams and implementation consultants already talk to users every week and can open doors quickly if asked. Sitting in on a few of those calls is a cheap way to start.",
         ],
       },
@@ -1484,7 +1647,7 @@ export const articles: Article[] = [
         heading: "Turning insight into action",
         paragraphs: [
           "Research only helps if it changes decisions. Share findings quickly and visually, with short clips or quotes from users, so the team feels the problem. Link each finding to a decision: a design change, a priority shift or a question for the next round. Keep a simple research log so insights accumulate instead of being forgotten after each project. Revisit it whenever a related decision comes up.",
-          "Include accessibility from the start. Many B2B users rely on assistive technology or work in difficult conditions, and WCAG provides a clear standard to design against. Helios designers run lightweight research with client users as part of product work, testing ideas with prototypes before engineers commit to building them. Accessible designs also tend to be clearer for every user, which is especially valuable in data-heavy B2B screens.",
+          "Include accessibility from the start. Many B2B users rely on assistive technology or work in difficult conditions, and WCAG provides a clear standard to design against. Helios Solutions designers run lightweight research with client users as part of product work, testing ideas with prototypes before engineers commit to building them. Accessible designs also tend to be clearer for every user, which is especially valuable in data-heavy B2B screens.",
         ],
       },
     ],
@@ -1500,6 +1663,11 @@ export const articles: Article[] = [
     topic: "healthcare-mhealth",
     extraTopics: ["mobile-app-development", "iot-edge"],
     date: "2025-10-07",
+    seo: {
+      title: "Building remote patient monitoring apps",
+      description:
+        "How to build remote patient monitoring apps care teams trust: device integration, relevant alerts, HL7 FHIR interoperability and EU MDR questions.",
+    },
     readMins: 6,
     excerpt:
       "Remote patient monitoring can keep people safely at home and catch problems earlier, but only if patients use it and clinicians trust the data. Here is how to build it well.",
@@ -1541,7 +1709,7 @@ export const articles: Article[] = [
         heading: "Making it work in practice",
         paragraphs: [
           "Start with one condition and one care pathway, with clinicians who want to make it work. Define what success looks like for patients and the care team, such as adherence, timely responses to alerts and patient confidence. Plan support: someone needs to help patients with devices and answer questions, and that work is often underestimated. Scale to further conditions only when the first pathway is running smoothly.",
-          "Helios has built telemonitoring apps and patient data platforms for European healthcare clients, including device integration and secure data storage. The lesson we return to is that the technology is the smaller part; what makes monitoring succeed is fitting it to how care teams already work. Clinicians, patients and support staff should be involved from the first prototype, because each sees problems the others miss.",
+          "Helios Solutions has built telemonitoring apps and patient data platforms for European healthcare clients, including device integration and secure data storage. The lesson we return to is that the technology is the smaller part; what makes monitoring succeed is fitting it to how care teams already work. Clinicians, patients and support staff should be involved from the first prototype, because each sees problems the others miss.",
         ],
       },
     ],
@@ -1557,6 +1725,12 @@ export const articles: Article[] = [
     topic: "iot-edge",
     extraTopics: ["ai-machine-learning", "data-analytics-bi"],
     date: "2025-03-25",
+    updated: "2026-12-16",
+    seo: {
+      title: "Predictive maintenance with IoT data",
+      description:
+        "Where to start with predictive maintenance: condition monitoring on critical assets, the failure data you need, and when IoT data is ready for machine learning.",
+    },
     readMins: 5,
     excerpt:
       "Predictive maintenance promises fewer breakdowns and lower maintenance costs, but many projects stall at the data stage. This guide explains how to start small and build value step by step.",
@@ -1573,7 +1747,7 @@ export const articles: Article[] = [
         id: "maintenance-strategies",
         heading: "From reactive to predictive",
         paragraphs: [
-          "Maintenance strategies sit on a spectrum. Reactive maintenance fixes things when they break, which is costly for critical equipment. Preventive maintenance services equipment on a schedule, which avoids many failures but replaces parts that still had life left. Condition-based maintenance acts when measurements such as vibration or temperature cross a threshold. Predictive maintenance goes further, using data and models to estimate when a failure is likely.",
+          "Start predictive maintenance with condition monitoring and simple threshold or trend alerts on a few critical assets, then move to machine learning once you have reliable failure history. Maintenance strategies sit on a spectrum. Reactive maintenance fixes things when they break. Preventive maintenance services equipment on a schedule, replacing parts that still had life left. Condition-based maintenance acts when measurements such as vibration or temperature cross a threshold. Predictive maintenance goes further, using data and models to estimate when a failure is likely.",
           "Each step needs more data and more capability. Jumping straight to predictive models without the foundations is a common reason projects stall. The better path is to climb the spectrum one step at a time on the assets where downtime is most expensive, proving value at each stage. Standards such as ISO 17359 describe general guidelines for setting up condition monitoring programmes.",
         ],
       },
@@ -1592,7 +1766,7 @@ export const articles: Article[] = [
         heading: "From alerts to models",
         paragraphs: [
           "Begin with dashboards and simple rules: alert when vibration exceeds a limit or when temperature trends upwards over several days. These deliver value quickly and help the team understand the data. As history builds, introduce anomaly detection that learns normal behaviour for each machine and flags deviations, which does not require many recorded failures. Many sites find that this stage alone delivers much of the value they expected from prediction.",
-          "With enough labelled failures, supervised models can estimate the probability of failure or remaining useful life. Validate them with maintenance engineers, who can judge whether predictions make sense. Helios has built IoT and AI software for machine builders, combining machine connectivity, Power BI dashboards and models, and we have found that early, visible wins on a few machines build the support needed to scale.",
+          "With enough labelled failures, supervised models can estimate the probability of failure or remaining useful life. Validate them with maintenance engineers, who can judge whether predictions make sense. Helios Solutions has built IoT and AI software for machine builders, combining machine connectivity, Power BI dashboards and models, and we have found that early, visible wins on a few machines build the support needed to scale.",
         ],
       },
     ],
@@ -1608,6 +1782,12 @@ export const articles: Article[] = [
     topic: "microsoft-dotnet",
     extraTopics: ["digital-transformation"],
     date: "2025-09-16",
+    updated: "2026-12-16",
+    seo: {
+      title: "Power Platform governance guide",
+      description:
+        "How growing organisations can govern Microsoft Power Platform: environment strategy, data loss prevention policies, app inventory and the CoE Starter Kit.",
+    },
     readMins: 4,
     excerpt:
       "Power Apps and Power Automate let business users build their own solutions quickly. Without governance, that speed creates risk. Here is how to keep the benefits and control the downsides.",
@@ -1623,7 +1803,7 @@ export const articles: Article[] = [
         id: "why-govern",
         heading: "Why low-code needs governance",
         paragraphs: [
-          "Microsoft Power Platform puts real capability in the hands of business users. A team can build an app to replace a paper form or automate an approval in days, without waiting for IT. That is valuable, and it is why adoption tends to grow quickly once people discover it. But speed without structure creates problems that surface later. Usage often spreads team by team, well beyond the first pilot group.",
+          "Power Platform governance is the set of policies, environments and monitoring that lets business users build apps and automations safely, without creating security, data or support risks. Microsoft Power Platform puts real capability in the hands of business users: a team can replace a paper form or automate an approval in days, without waiting for IT. Adoption tends to spread team by team, well beyond the first pilot group. Speed without structure creates problems that surface later, which is why governance should start early.",
           "Common issues include apps holding sensitive data in the wrong place, flows that send company data to personal or external services, critical processes depending on an app built by someone who has since left and licensing costs that nobody planned. Governance is not about stopping citizen development. It is about making the safe way the easy way, so innovation can grow without accumulating hidden risk.",
         ],
       },
@@ -1641,7 +1821,7 @@ export const articles: Article[] = [
         heading: "Growing safely",
         paragraphs: [
           "Microsoft's Center of Excellence Starter Kit offers ready-made components for inventory, compliance checks, maker onboarding and clean-up of unused resources. Most organisations benefit from adopting it rather than building their own tooling. Combine it with a light process: when an app becomes business-critical, it moves to a managed environment, gets a support owner and follows application lifecycle management practices. That keeps governance proportionate to risk.",
-          "Support makers as well as controlling them. Training, templates, a community channel and clear guidance on when to involve professional developers all improve quality. Helios engineers work with clients on Microsoft estates to set up governance, and to extend or rebuild Power Platform solutions with Azure and .NET when they outgrow low-code. Governance that makes makers more successful is far easier to sustain than governance that only says no.",
+          "Support makers as well as controlling them. Training, templates, a community channel and clear guidance on when to involve professional developers all improve quality. Helios Solutions engineers work with clients on Microsoft estates to set up governance, and to extend or rebuild Power Platform solutions with Azure and .NET when they outgrow low-code. Governance that makes makers more successful is far easier to sustain than governance that only says no.",
         ],
       },
     ],
@@ -1656,6 +1836,12 @@ export const articles: Article[] = [
     topic: "generative-ai",
     extraTopics: ["ecommerce-development"],
     date: "2025-10-21",
+    updated: "2026-12-16",
+    seo: {
+      title: "Generative AI in retail: use cases",
+      description:
+        "The generative AI use cases that pay back in retail: product content, customer service, knowledge search and product discovery, plus the EU rules to plan for.",
+    },
     readMins: 4,
     excerpt:
       "Retailers are flooded with generative AI pitches. This article separates the use cases that tend to pay back, such as product content and customer service, from those that are still mostly experimental.",
@@ -1671,7 +1857,7 @@ export const articles: Article[] = [
         id: "use-cases-that-pay-back",
         heading: "Use cases that tend to pay back",
         paragraphs: [
-          "Product content is often the clearest win. Retailers with large catalogues struggle to write good descriptions, translate them for several European markets and keep attributes consistent. Generative AI can draft descriptions from structured product data, adapt tone for different channels and translate efficiently, with merchandisers reviewing and approving. The value is measurable in time saved and in catalogue completeness. Search and filtering often improve as a side effect.",
+          "The generative AI use cases most likely to pay back in retail are product content creation, customer service assistance, internal knowledge search and conversational product discovery. Product content is often the clearest win. Retailers with large catalogues struggle to write good descriptions, translate them for several European markets and keep attributes consistent. Generative AI can draft descriptions from structured product data, adapt tone by channel and translate efficiently, with merchandisers reviewing and approving. The value is measurable in time saved and catalogue completeness.",
           "Customer service is the second strong area. AI can draft replies for agents, summarise long conversations and answer routine questions about orders, returns and delivery from approved policies and order data. Internal knowledge search helps store and support staff find procedures and product information quickly. Each of these has clear baselines, such as handling time or resolution rate, against which to measure.",
         ],
       },
@@ -1689,7 +1875,7 @@ export const articles: Article[] = [
         heading: "Getting it right",
         paragraphs: [
           "Start with data. Clean, structured product information with consistent attributes improves every generative AI use case and many other things besides. Keep people in the loop for customer-facing content, at least until quality is proven, and sample output regularly afterwards. Ground assistants in approved sources so they cannot make up return policies or product claims. Track the errors reviewers catch, since they show where to improve.",
-          "Mind the rules. Consumer protection law applies to AI-generated product claims as it does to human-written ones. GDPR governs personal data used for personalisation. The EU AI Act requires that people are told when they interact with an AI system such as a chatbot. Test for prompt injection and data leakage before launch. Helios helps retail and e-commerce clients prioritise use cases by value and risk, then build them on their own product and policy data.",
+          "Mind the rules. Consumer protection law applies to AI-generated product claims as it does to human-written ones. GDPR governs personal data used for personalisation. The EU AI Act requires that people are told when they interact with an AI system such as a chatbot. Test for prompt injection and data leakage before launch. Helios Solutions helps retail and e-commerce clients prioritise use cases by value and risk, then build them on their own product and policy data.",
         ],
       },
     ],
