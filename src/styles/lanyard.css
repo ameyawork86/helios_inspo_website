@@ -1,0 +1,667 @@
+/* ============================================================ Team lanyard rail
+   Styles for components/ui/team-lanyard-rail.tsx (ported from Tailwind).
+   The tokens below are what the component reads. Ribbons and badge bands take
+   --chart-1…5 (brand navy, red, teal and amber); metal, plastic and the reel are
+   mixed from --muted-foreground, --foreground and --background. Set them per
+   section to re-theme the rail (.lyd--mist sits on the mist band). */
+.lyd {
+  --background: #fff;
+  --foreground: var(--ink);
+  --card: #fff;
+  --card-foreground: var(--ink);
+  --muted: var(--mist-2);
+  --muted-foreground: var(--slate);
+  --border: var(--line);
+  --ring: var(--amber);
+  --chart-1: var(--navy);
+  --chart-2: var(--red);
+  --chart-3: var(--teal);
+  --chart-4: var(--amber);
+  --chart-5: #4f8a6b;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--foreground);
+}
+.lyd--mist {
+  --background: var(--mist);
+}
+
+.lyd__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.lyd__head {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 0 24px;
+  text-align: center;
+}
+.lyd__head .eyebrow {
+  color: var(--teal);
+}
+.lyd__title {
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+/* ---------------------------------------------------------------- stage + rail */
+.lyd__stage {
+  position: relative;
+  margin-top: 16px;
+  width: 100%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow-x: clip;
+}
+.lyd__rail {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.lyd__rail-shadow {
+  position: absolute;
+  inset-inline: 0;
+  height: 12px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+  filter: blur(5px);
+}
+.lyd__rail-bar {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+}
+.lyd__rail-grain {
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+}
+.lyd__cap {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 28px;
+  border-radius: 3px;
+  transform: translateY(-50%);
+}
+.lyd__screw {
+  position: absolute;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--foreground) 35%, transparent);
+  transform: translateX(-50%);
+}
+.lyd__screw--top {
+  top: 4px;
+}
+.lyd__screw--bottom {
+  bottom: 4px;
+}
+
+/* ---------------------------------------------------------------- one lanyard */
+.lyd__slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.lyd__ring {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+}
+.lyd__fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.lyd__strap-shadow {
+  position: absolute;
+  display: block;
+  background: rgb(0 0 0 / 0.15);
+  filter: blur(2px);
+}
+.lyd__strap {
+  position: absolute;
+  display: block;
+}
+.lyd__stitch {
+  position: absolute;
+  inset-block: 0;
+  left: 1.5px;
+  right: 1.5px;
+  display: block;
+  border-inline: 1px dashed rgb(255 255 255 / 0.35);
+}
+.lyd__fold {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  display: block;
+  background: rgb(0 0 0 / 0.25);
+}
+.lyd__fold-line {
+  position: absolute;
+  inset-inline: 2px;
+  display: block;
+  border-top: 1px dashed rgb(255 255 255 / 0.45);
+}
+.lyd__loop {
+  position: absolute;
+  overflow: visible;
+}
+.lyd__crimp {
+  position: absolute;
+  display: block;
+  border-radius: 2px;
+}
+.lyd__reel {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+}
+.lyd__reel-ring {
+  position: absolute;
+  inset: 14%;
+  display: block;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+}
+.lyd__reel-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: 32%;
+  height: 32%;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+}
+.lyd__cord {
+  position: absolute;
+  display: block;
+  width: 1.5px;
+  background: color-mix(in oklab, var(--foreground) 60%, transparent);
+  transform-origin: 50% 0;
+}
+.lyd__hang {
+  position: absolute;
+  left: 0;
+  display: block;
+}
+.lyd__shadow-wrap {
+  position: absolute;
+  left: 0;
+  display: block;
+}
+.lyd__shadow {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 10px;
+  background: rgb(0 0 0 / 0.25);
+}
+
+/* The badge is the button: reset it, keep the brand focus ring outside the card. */
+.lyd__badge {
+  position: absolute;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.85em;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+  outline: none;
+}
+.lyd__badge:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+.lyd__flip {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+}
+
+/* Clip, links and carousel parts */
+.lyd__clip {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.lyd__clip-stem {
+  position: absolute;
+  left: 50%;
+  display: block;
+  border-radius: 0 0 2px 2px;
+  transform: translateX(-50%);
+}
+.lyd__clip-head {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  display: block;
+  clip-path: polygon(24% 0, 76% 0, 100% 72%, 94% 100%, 6% 100%, 0 72%);
+}
+.lyd__clip-shine {
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  top: 1px;
+  height: 1px;
+  display: block;
+  background: rgb(255 255 255 / 0.5);
+}
+.lyd__clip-hole {
+  position: absolute;
+  left: 50%;
+  display: block;
+  border-radius: 999px;
+  background: var(--background);
+  box-shadow: inset 0 1px 1px color-mix(in oklab, black 45%, transparent);
+  transform: translateX(-50%);
+}
+.lyd__links-layer {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+  transition: opacity 150ms;
+}
+.lyd__fade {
+  position: absolute;
+  inset-block: 0;
+  z-index: 50;
+  width: 48px;
+  pointer-events: none;
+}
+.lyd__fade--left {
+  left: 0;
+  background: linear-gradient(to right, var(--background) 25%, transparent);
+}
+.lyd__fade--right {
+  right: 0;
+  background: linear-gradient(to left, var(--background) 25%, transparent);
+}
+.lyd__dots {
+  position: relative;
+  z-index: 10;
+  margin-top: 4px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.lyd__dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--foreground) 25%, transparent);
+  cursor: pointer;
+  transition: width 300ms, background-color 300ms;
+}
+.lyd__dot:hover {
+  background: color-mix(in oklab, var(--foreground) 45%, transparent);
+}
+.lyd__dot.is-current {
+  width: 24px;
+  background: var(--foreground);
+}
+
+/* Caption under the rail */
+.lyd__foot {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px 0;
+  text-align: center;
+}
+.lyd__caption {
+  min-height: 2.6rem;
+}
+.lyd__caption-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--heading);
+}
+.lyd__caption-hint {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+/* ---------------------------------------------------------------- badge faces (sized in em: 1em = badge width / 11.2) */
+.lyd-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 0.85em;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--card-foreground);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.lyd-face--front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0.8em 0.7em;
+}
+.lyd-band {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  display: block;
+  height: 2.15em;
+}
+.lyd-band--tall {
+  height: 4.3em;
+}
+.lyd-band__line {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: rgb(0 0 0 / 0.15);
+}
+.lyd-hole {
+  position: absolute;
+  left: 50%;
+  top: 0.72em;
+  display: block;
+  width: 2.7em;
+  height: 0.56em;
+  border-radius: 999px;
+  background: var(--background);
+  transform: translateX(-50%);
+}
+.lyd-glint {
+  position: absolute;
+  inset-block: 0;
+  left: -50%;
+  display: block;
+  width: 200%;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.lyd-shade {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: #000;
+  pointer-events: none;
+}
+.lyd-portrait {
+  position: relative;
+  margin-top: 2.05em;
+  display: block;
+  width: 5.3em;
+  height: 5.3em;
+  flex-shrink: 0;
+  padding: 0.2em;
+  border-radius: 999px;
+  background: var(--card);
+}
+.lyd-portrait__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--muted);
+}
+.lyd-silhouette {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+}
+.lyd-portrait__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+.lyd-name,
+.lyd-role,
+.lyd-team,
+.lyd-back__name,
+.lyd-back__role {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lyd-name {
+  margin-top: 0.55em;
+  text-align: center;
+  font-size: 1.08em;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--heading);
+}
+/* The role may wrap to two lines (team names are long). */
+.lyd-role {
+  margin-top: 0.15em;
+  text-align: center;
+  font-size: 0.8em;
+  line-height: 1.35;
+  color: var(--muted-foreground);
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.lyd-team {
+  margin-top: 0.5em;
+  text-align: center;
+  font-size: 0.6em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--teal);
+}
+.lyd-barcode {
+  margin-top: auto;
+  display: block;
+  width: 100%;
+  padding-top: 0.5em;
+  border-top: 1px dashed var(--border);
+}
+.lyd-barcode__bars {
+  display: block;
+  width: 100%;
+  height: 1.6em;
+  color: color-mix(in oklab, var(--foreground) 80%, transparent);
+}
+.lyd-barcode__digits {
+  margin-top: 0.25em;
+  display: block;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.52em;
+  letter-spacing: 0.32em;
+  color: var(--muted-foreground);
+}
+
+/* Back */
+.lyd-back__who {
+  position: absolute;
+  inset-inline: 0.85em;
+  top: 2.6em;
+  display: block;
+}
+.lyd-back__name {
+  font-size: 0.95em;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--heading);
+}
+.lyd-back__role {
+  font-size: 0.72em;
+  line-height: 1.35;
+  color: var(--muted-foreground);
+}
+.lyd-back__bio {
+  position: absolute;
+  inset-inline: 0.85em;
+  top: 5.1em;
+  display: block;
+}
+.lyd-back__bio-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+  font-size: 0.74em;
+  line-height: 1.4;
+}
+.lyd-back__tags {
+  position: absolute;
+  inset-inline: 0.85em;
+  top: 9.8em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28em;
+}
+.lyd-back__tags--high {
+  top: 5.2em;
+}
+.lyd-tag {
+  display: block;
+  padding: 0.16em 0.6em;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--muted) 60%, transparent);
+  font-size: 0.6em;
+  line-height: 1.25;
+  color: var(--muted-foreground);
+}
+.lyd-back__qr,
+.lyd-back__mark {
+  position: absolute;
+  bottom: 0.8em;
+  right: 0.8em;
+  display: block;
+  width: 3.9em;
+  height: 3.9em;
+  color: var(--foreground);
+}
+.lyd-back__mark {
+  width: 3.2em;
+  height: 3.2em;
+  object-fit: contain;
+}
+.lyd-edge {
+  position: absolute;
+  inset-block: 0.85em;
+  display: block;
+  width: 2px;
+}
+
+/* Contact links: drawn on the back face, and live (focusable) in a layer above it once turned. */
+.lyd-links {
+  position: absolute;
+  bottom: 0.75em;
+  left: 0.6em;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1em;
+}
+.lyd-links--drawn {
+  transition: opacity 150ms;
+}
+.lyd-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.14em 0.3em;
+  border-radius: 0.4em;
+  font-size: 0.68em;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--navy);
+}
+.lyd-link--live {
+  pointer-events: auto;
+  text-decoration: none;
+  outline: none;
+}
+.lyd-link--live:hover {
+  background: var(--muted);
+}
+.lyd-link--live:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.lyd-link__icon {
+  width: 1.05em;
+  height: 1.05em;
+  flex-shrink: 0;
+}
+
+/* Legend of team colours (management page) */
+.lyd-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  margin-top: 4px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--slate);
+}
+.lyd-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lyd-legend li::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--swatch);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lyd__links-layer,
+  .lyd-links--drawn,
+  .lyd__dot {
+    transition: none;
+  }
+}

@@ -3,21 +3,26 @@ import type { GlobeTestimonial } from "@/components/ui/testimonial-globe";
 // Company facts taken from the wireframe set. Every figure here is flagged [verify] in the
 // wireframes and must be checked against the group facts sheet before launch.
 
-export type Person = { name: string; title?: string; location: string; team: string };
+/**
+ * Management team. People, teams, portraits (public/team/) and LinkedIn profiles follow the live
+ * heliossolutions.co/management-team/ page (December 2026). The live page has no titles; the
+ * founders keep "Founder & partner" from the wireframe (to confirm, README).
+ */
+export type Person = { id: string; name: string; title?: string; location: string; team: string; image: string; linkedin: string };
 
 export const people: Person[] = [
-  { name: "Jigar Shah", title: "Founder & partner", location: "India", team: "Founders & partners" },
-  { name: "Erwin Peter", title: "Founder & partner", location: "Zurich, Switzerland", team: "Founders & partners" },
-  { name: "Julio Salgado", title: "Founder & partner", location: "Lausanne, Switzerland", team: "Founders & partners" },
-  { name: "Jose Estrella", title: "Founder & partner", location: "Seattle, United States", team: "Founders & partners" },
-  { name: "Ben van Hooff", title: "Founder & partner", location: "South Holland, Netherlands", team: "Founders & partners" },
-  { name: "Supriya Naidu", location: "India", team: "Growth engine" },
-  { name: "Rishi Mehta", location: "India", team: "Client success and delivery" },
-  { name: "Zaver Vaghasiya", location: "India", team: "Client success and delivery" },
-  { name: "Hemal Patel", location: "India", team: "Client success and delivery" },
-  { name: "Ankit Patel", location: "India", team: "Client success and delivery" },
-  { name: "Khushboo Dalal", location: "India", team: "Client success and delivery" },
-  { name: "Kavya Rupera", location: "India", team: "Employee success" },
+  { id: "jigar-shah", name: "Jigar Shah", title: "Founder & partner", location: "India", team: "Founders & partners", image: "/team/jigar-shah.jpg", linkedin: "https://in.linkedin.com/in/jigar-shah-4899834" },
+  { id: "erwin-peter", name: "Erwin Peter", title: "Founder & partner", location: "Zurich, Switzerland", team: "Founders & partners", image: "/team/erwin-peter.jpg", linkedin: "https://www.linkedin.com/in/erwin-peter/" },
+  { id: "julio-salgado", name: "Julio Salgado", title: "Founder & partner", location: "Lausanne, Switzerland", team: "Founders & partners", image: "/team/julio-salgado.jpg", linkedin: "https://www.linkedin.com/in/juliocsalgado/" },
+  { id: "jose-estrella", name: "Jose Estrella", title: "Founder & partner", location: "Seattle, United States", team: "Founders & partners", image: "/team/jose-estrella.jpg", linkedin: "https://www.linkedin.com/in/jose-estrella-a89a9854/" },
+  { id: "ben-van-hooff", name: "Ben van Hooff", title: "Founder & partner", location: "South Holland, Netherlands", team: "Founders & partners", image: "/team/ben-van-hooff.png", linkedin: "https://www.linkedin.com/in/ben-van-hooff/" },
+  { id: "jashit-kandhari", name: "Jashit Kandhari", location: "India", team: "Growth engine", image: "/team/jashit-kandhari.jpg", linkedin: "https://www.linkedin.com/in/jashitkandhari/" },
+  { id: "rahil-solanki", name: "Rahil Solanki", location: "India", team: "Growth engine", image: "/team/rahil-solanki.jpg", linkedin: "https://www.linkedin.com/in/raahil-s-2a7294144/" },
+  { id: "rishi-mehta", name: "Rishi Mehta", location: "India", team: "Client success and delivery", image: "/team/rishi-mehta.jpg", linkedin: "https://www.linkedin.com/in/rishimmehta/" },
+  { id: "zaver-vaghasiya", name: "Zaver Vaghasiya", location: "India", team: "Client success and delivery", image: "/team/zaver-vaghasiya.jpg", linkedin: "https://www.linkedin.com/in/vzaver/" },
+  { id: "hemal-patel", name: "Hemal Patel", location: "India", team: "Client success and delivery", image: "/team/hemal-patel.jpg", linkedin: "https://www.linkedin.com/in/hemalhpatel0110/" },
+  { id: "khushboo-dalal", name: "Khushboo Dalal", location: "India", team: "Client success and delivery", image: "/team/khushboo-dalal.jpg", linkedin: "https://www.linkedin.com/in/khushbu-dalal-00b93b1b/" },
+  { id: "kavya-rupera", name: "Kavya Rupera", location: "India", team: "Employee success", image: "/team/kavya-rupera.jpg", linkedin: "https://www.linkedin.com/in/kavya-rupera/" },
 ];
 
 export const teams = ["Founders & partners", "Growth engine", "Client success and delivery", "Employee success"] as const;

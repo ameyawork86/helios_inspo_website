@@ -14,6 +14,7 @@ import "@/styles/sections.css";
 import "@/styles/pages.css";
 import "@/styles/pages-2.css";
 import "@/styles/globe.css";
+import "@/styles/lanyard.css";
 
 // Poppins for every text on the site (group decision, December 2026). latin-ext covers the language pages.
 const poppins = Poppins({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700", "800"], variable: "--font-poppins", display: "swap" });
