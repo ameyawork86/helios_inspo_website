@@ -9,6 +9,7 @@ import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
 import { Photo } from "../ui/Photo";
 import { SearchDialog, type SearchItem } from "./SearchDialog";
+import { LanguageMenu } from "@/components/i18n/LanguageMenu";
 import { serviceNav, serviceGroups, industryNav, moreIndustries, brands } from "@/data/registry";
 import { BrandLogo, hasBrandLogo } from "@/components/ui/BrandLogo";
 import { cn } from "@/lib/utils";
@@ -179,8 +180,8 @@ export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
             >
               <div className="container announce__inner">
                 <span className="announce__badge">New</span>
-                <Link href="/generative-ai/" className="announce__link">
-                  Generative & agentic AI services: LLM apps, RAG and AI agents built for EU rules
+                <Link href="/ai-consulting/" className="announce__link">
+                  AI consulting: AI audits, AI integration and custom AI solutions, built for EU rules
                   <Icon name="arrowRight" size={14} />
                 </Link>
                 <button
@@ -255,6 +256,7 @@ export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
           </nav>
 
           <div className="nav__actions">
+            <LanguageMenu className="nav__lang" />
             <button className="nav__search" onClick={() => setSearchOpen(true)} aria-label="Search the site">
               <Icon name="search" size={18} />
               <kbd className="nav__kbd">⌘K</kbd>
@@ -597,6 +599,7 @@ function MobileMenu({ open, onClose, onSearch }: { open: boolean; onClose: () =>
               <a href="mailto:info@heliossolutions.co" className="mmenu__mail">
                 info@heliossolutions.co
               </a>
+              <LanguageMenu inline onNavigate={onClose} />
             </motion.div>
           </div>
         </motion.div>

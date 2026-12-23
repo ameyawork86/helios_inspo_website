@@ -6,6 +6,7 @@ export type NavService = { slug: string; name: string; menuText: string; group: 
 
 export const serviceNav: NavService[] = [
   { slug: "generative-ai", name: "Generative & agentic AI", menuText: "LLM apps, RAG, AI agents", group: "ai-data", isNew: true },
+  { slug: "ai-consulting", name: "AI consulting & integration", menuText: "AI audits, integration, custom AI", group: "ai-data", isNew: true },
   { slug: "artificial-intelligence", name: "Artificial intelligence", menuText: "ML, NLP, computer vision", group: "ai-data" },
   { slug: "big-data-analytics", name: "Big data & analytics", menuText: "Data platforms, Power BI", group: "ai-data" },
   { slug: "internet-of-things", name: "Internet of Things", menuText: "Connected devices, edge", group: "ai-data" },
@@ -147,7 +148,7 @@ export const authors: Record<AuthorKey, { name: string; role: string; bio: strin
 
 export const brands = [
   { key: "marici", name: "Marici", role: "Endorsed sister brand", url: "https://marici.io", domain: "marici.io", text: "Remote-first software development and product studio, based in Seattle. For US and global buyers.", accent: "#FF5433", contactNote: "US and global" },
-  { key: "nordic", name: "Nordic Helios", role: "Regional brand", url: "https://nordichelios.com", domain: "nordichelios.com", text: "Dedicated remote teams and tech consulting for Nordic companies. English and Finnish.", accent: "#0E6E8C", contactNote: "Nordic team" },
+  { key: "nordic", name: "Nordic Helios", role: "Regional brand", url: "https://nordichelios.com", domain: "nordichelios.com", text: "Dedicated remote teams, AI and tech consulting for companies in Finland, Sweden, Norway and Denmark, from Tampere, Finland.", accent: "#0E6E8C", contactNote: "Nordic team" },
   { key: "benelux", name: "Helios Benelux", role: "Regional brand", url: "https://heliosbenelux.nl", domain: "heliosbenelux.nl", text: "Hybrid IT teams for the Dutch market: a local lead and a dedicated team in India. Dutch and English.", accent: "#F5A623", contactNote: "Dutch team" },
   { key: "swisshelios", name: "SwissHelios", role: "Regional brand", url: "https://swisshelios.com", domain: "swisshelios.com", text: "Swiss-led websites, online booking, CRM and AI integration for SMEs in Vaud and across Switzerland. English and French.", accent: "#E02018", contactNote: "Swiss SMEs" },
   { key: "solbi", name: "SOL BI", role: "Group product", url: "https://solbi.ai", domain: "solbi.ai", text: "Generative-AI business intelligence: ask your business data questions in plain language.", accent: "#1B8BA5", contactNote: "BI product demo" },

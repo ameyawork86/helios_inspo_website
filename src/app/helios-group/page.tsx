@@ -77,7 +77,7 @@ export default function GroupPage() {
 
       <AnswerBlock
         q="What is the Helios Group?"
-        a="The Helios Group is a family of seven technology brands led by Helios Solutions, a software company founded in Vadodara, India, in 2006. SwissHelios serves Swiss SMEs, Helios Benelux the Dutch market, Nordic Helios the Nordics and Marici US buyers from Seattle. SOL BI and SolWise are the group's AI products."
+        a="The Helios Group is a family of seven technology brands led by Helios Solutions, a software company founded in Vadodara, India, in 2006. SwissHelios serves Swiss SMEs from Épalinges, Helios Benelux the Netherlands, Belgium and Luxembourg from Nieuwegein, Nordic Helios the Nordics from Tampere, Finland, and Marici US and Canadian buyers from Seattle. SOL BI and SolWise are the group's AI products, and RaDelta is its accelerator and investment arm."
       />
 
       <section className="section" id="brands">

@@ -44,7 +44,7 @@ export type Planet = {
   /** Mean anomaly at the J2000 epoch, in degrees. */
   M0: number;
   color: string;
-  /** Dot radius in px. Not to scale — nothing would be visible if it were. */
+  /** Dot radius in px. Not to scale: nothing would be visible if it were. */
   size: number;
   /** Per-planet brightness multiplier. */
   glow?: number;

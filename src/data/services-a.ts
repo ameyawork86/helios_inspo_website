@@ -159,6 +159,146 @@ export const servicesA: ServicePage[] = [
   },
 
   /* ---------------------------------------------------------------- */
+  /* AI consulting, integration and audits                            */
+  /* ---------------------------------------------------------------- */
+  {
+    slug: "ai-consulting",
+    kind: "service",
+    name: "AI consulting & integration",
+    menuText: "AI audits, integration, custom AI",
+    group: "ai-data",
+    isNew: true,
+    seo: {
+      title: "AI consulting, AI integration and AI audits",
+      description:
+        "Helios Solutions AI consultants audit your AI readiness, integrate AI with your systems, add AI to existing software and build custom AI solutions and agents.",
+    },
+    answer: {
+      q: "What AI consulting services does Helios Solutions offer?",
+      a: "Helios Solutions, a software company founded in 2006 in Vadodara, India, offers AI audits and readiness assessments, AI strategy, AI integration with existing systems, AI features for software you already run, and custom AI solutions such as assistants and AI agents. A local lead in Europe or North America runs each project, and teams start in as little as 3 weeks.",
+    },
+    title: "AI consulting and integration that starts with your business, not the model",
+    lead: "Our AI consultants find where AI pays off, connect it to the systems you already run and build custom AI where ready-made tools fall short. Designed for GDPR and the EU AI Act from day one.",
+    heroImage: "ai-cubes",
+    secondaryCta: { label: "See AI case studies", href: "/casestudy/?service=artificial-intelligence" },
+    expertLabel: "Talk to an AI consultant",
+    sections: [
+      {
+        type: "offers",
+        eyebrow: "AI services",
+        title: "Six ways we help you put AI to work",
+        intro: "Pick one, or start with an audit and let it show you where to begin.",
+        items: [
+          {
+            title: "AI audit and readiness assessment",
+            text: "A review of your processes, data quality, security, current AI tools and costs. You get a ranked list of use cases, the risks for each and a costed plan.",
+          },
+          {
+            title: "AI strategy and roadmap",
+            text: "Which use cases to fund first, build or buy for each, the data and skills you need, and how to measure the result.",
+            link: { label: "IT strategy", href: "/it-strategy/" },
+          },
+          {
+            title: "AI integration",
+            text: "Connect large language models and AI services to your CRM, ERP, help desk, document stores and internal tools through secure APIs and your existing access rules.",
+          },
+          {
+            title: "AI in your existing software",
+            text: "Add AI features to the web, mobile or enterprise application you already run: smart search, summaries, data extraction from documents and an in-app assistant. No rebuild needed.",
+          },
+          {
+            title: "Custom AI solutions",
+            text: "Assistants that answer from your own documents (RAG), machine learning models, computer vision and document AI, built for one business problem.",
+            link: { label: "Artificial intelligence", href: "/artificial-intelligence/" },
+          },
+          {
+            title: "AI agents and automation",
+            text: "Agents that complete multi-step tasks through tools you approve, including Model Context Protocol (MCP), with a person approving high-impact actions.",
+            link: { label: "Generative & agentic AI", href: "/generative-ai/" },
+          },
+        ],
+      },
+      {
+        type: "checklist",
+        eyebrow: "What an AI audit covers",
+        title: "Know where AI pays off before you spend on it",
+        text: "An AI audit from Helios Solutions looks at your business and your systems together. It ends with a written report and a plan you can act on, with or without us.",
+        points: [
+          "Processes and tasks where AI saves time or cost",
+          "Data quality, ownership and access rules",
+          "Security, GDPR and EU AI Act risk per use case",
+          "AI tools already in use, and what they cost",
+          "A ranked list of use cases with effort and expected value",
+        ],
+        link: { label: "Read: data quality, the foundation for AI", href: "/blog/data-quality-foundation-for-ai/" },
+      },
+      {
+        type: "process",
+        eyebrow: "How a project runs",
+        title: "How does Helios Solutions run an AI consulting project?",
+        steps: [
+          { title: "AI audit", text: "Map processes, data and tools. Rank the use cases." },
+          { title: "One use case", text: "Pick one with a clear owner and a result you can measure." },
+          { title: "Proof of concept", text: "Build on your own data. Measure quality with a test set." },
+          { title: "Integration and launch", text: "Connect to your systems with security, logging and access rules." },
+          { title: "Run and improve", text: "Watch quality, cost and drift. Add the next use case." },
+        ],
+      },
+      {
+        type: "models",
+        eyebrow: "Choosing an approach",
+        title: "Buy, integrate or build custom AI?",
+        intro: "Most companies need a mix. We tell you which fits each use case, including when a ready-made tool is enough.",
+        items: [
+          {
+            title: "Use a ready-made AI tool",
+            text: "Tools such as Microsoft Copilot cover common office tasks. We help you set them up, govern them and measure use.",
+            bestFor: "Writing, meeting notes and search across Microsoft 365",
+          },
+          {
+            title: "Integrate AI into your systems",
+            text: "AI services connected to the software you already run, so answers and actions use your own data and permissions.",
+            bestFor: "Customer service, document handling and internal search",
+          },
+          {
+            title: "Build a custom AI solution",
+            text: "A model or agent designed for one business problem, trained or grounded on your data and owned by you.",
+            bestFor: "Core processes where a generic tool gives generic results",
+          },
+        ],
+      },
+    ],
+    caseStudies: ["ai-car-recognition", "ai-driver-scorecards", "cnc-iot-ai-platform"],
+    showSolBi: true,
+    faqs: [
+      {
+        q: "What does an AI consultant from Helios Solutions do?",
+        a: "An AI consultant from Helios Solutions finds the tasks where AI saves time or money, checks whether your data and systems are ready, and plans the work with cost and risk for each use case. The same team can then integrate AI with your systems or build a custom solution, so the advice does not stop at a slide deck.",
+      },
+      {
+        q: "What is an AI audit and what do we get from it?",
+        a: "An AI audit reviews your processes, data quality, security, current AI tools and costs. Helios Solutions delivers a written report with a ranked list of use cases, the risks for each under GDPR and the EU AI Act, and a costed plan. You can act on it with us or with your own team.",
+      },
+      {
+        q: "Can Helios Solutions add AI to software we already have?",
+        a: "Yes. Helios Solutions adds AI features to existing web, mobile and enterprise applications through APIs, without a rebuild. Typical features are smart search, document summaries, data extraction from forms and an assistant that answers from your own content, with sources shown and your existing access rules applied.",
+      },
+      {
+        q: "How do you integrate AI with our CRM, ERP or help desk?",
+        a: "Helios Solutions connects AI services to your systems through their APIs or through Model Context Protocol (MCP). The AI reads and writes only what each user is allowed to see, every action is logged, and a person approves high-impact actions such as refunds or record changes.",
+      },
+      {
+        q: "Do we need a custom AI solution or is a ready-made tool enough?",
+        a: "It depends on the task. Ready-made tools such as Microsoft Copilot cover general office work well. Integrated or custom AI makes sense when the task depends on your own data, systems or rules. Helios Solutions tells you which fits each use case during the AI audit, including when buying is the better choice.",
+      },
+    ],
+    topic: "generative-ai",
+    articles: ["data-quality-foundation-for-ai", "intelligent-agents-enterprise-automation", "privacy-first-ai-regulated-industries"],
+    formService: "AI consulting & integration",
+    related: ["generative-ai", "artificial-intelligence", "big-data-analytics", "it-strategy", "digital-transformation"],
+  },
+
+  /* ---------------------------------------------------------------- */
   /* Artificial intelligence                                          */
   /* ---------------------------------------------------------------- */
   // [CONFIRM] Number of AI projects delivered, and measured results for the car-recognition and driver-scorecard projects (e.g. recognition accuracy).

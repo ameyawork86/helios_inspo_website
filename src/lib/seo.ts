@@ -23,15 +23,11 @@ export const SAME_AS = [
   "https://twitter.com/Helios_Solution",
 ];
 
-/** Where client teams sit. Countries served (12) are to be confirmed, so only these are listed. */
+/** Countries served, from the group facts sheet (confirmed December 2026). */
 export const AREA_SERVED = [
-  { "@type": "Place", name: "Europe" },
-  { "@type": "Country", name: "Switzerland" },
-  { "@type": "Country", name: "Sweden" },
-  { "@type": "Country", name: "Netherlands" },
-  { "@type": "Country", name: "Germany" },
-  { "@type": "Country", name: "United States" },
-];
+  "Netherlands", "Belgium", "Luxembourg", "Germany", "Switzerland", "United Kingdom",
+  "Sweden", "Norway", "Denmark", "Finland", "United States", "Canada",
+].map((name) => ({ "@type": "Country", name }));
 
 /** Full <title> length check helper: the layout template adds " | Helios Solutions". */
 export const TITLE_SUFFIX = " | Helios Solutions";
@@ -66,7 +62,7 @@ export const organizationLd = {
   logo: { "@type": "ImageObject", url: `${SITE.url}/brand/helios-solutions-logo.png`, width: 1176, height: 200 },
   image: `${SITE.url}${OG_IMAGE.url}`,
   description:
-    "Helios Solutions is a software development company founded in 2006 in Vadodara, India. Its 200+ people build custom software, data platforms and AI for businesses in Europe and North America, with client teams in Switzerland, Sweden and the Netherlands.",
+    "Helios Solutions is a software development company founded in 2006 in Vadodara, India. Its 200+ people build custom software, data platforms and AI for businesses in Europe and North America, with European clients since 2008 and group companies in the Netherlands, Finland, Switzerland and the United States.",
   slogan: SITE.tagline,
   foundingDate: "2006",
   founder: { "@type": "Person", name: "Jigar Shah" },

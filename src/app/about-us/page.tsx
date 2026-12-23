@@ -43,7 +43,7 @@ const PILLARS = [
   },
   {
     title: "How does Helios Solutions work with clients?",
-    text: "As a fixed-scope project, a dedicated team that works only for you, or a mix of both. A named lead owns delivery, engineering runs from Vadodara, and client leads in Switzerland, Sweden and the Netherlands work in your time zone.",
+    text: "As a fixed-scope project, a dedicated team that works only for you, or a mix of both. A named lead owns delivery, engineering runs from Vadodara, and client leads in Switzerland, the Netherlands, the Nordics and the United States work in your time zone.",
   },
   {
     title: "Why do clients stay with Helios Solutions?",
@@ -147,7 +147,7 @@ export default function AboutPage() {
           <SectionHead
             eyebrow="Helios Group"
             title="What companies are in the Helios Group?"
-            intro="Helios Solutions (Vadodara, India) leads the group. Its sister brands are SwissHelios (Switzerland), Helios Benelux (Netherlands), Nordic Helios (the Nordics) and Marici (Seattle, US), and its products are SOL BI and SolWise. All of them share the same engineering teams and standards."
+            intro="Helios Solutions (Vadodara, India) leads the group. Its sister brands are SwissHelios (Switzerland), Helios Benelux (Nieuwegein, Netherlands), Nordic Helios (Tampere, Finland) and Marici (Seattle, US), and its products are SOL BI and SolWise. RaDelta is the group's accelerator and investment arm. All of them share the same engineering teams and standards."
             link={{ label: "How our brands fit together", href: "/helios-group/" }}
           />
           <ul className="brand-pills">

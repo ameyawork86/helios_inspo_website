@@ -52,8 +52,8 @@
   --shadow-md: 0 8px 30px rgba(11, 31, 42, 0.08), 0 2px 6px rgba(11, 31, 42, 0.04);
   --shadow-lg: 0 30px 80px rgba(0, 31, 46, 0.18), 0 8px 24px rgba(0, 31, 46, 0.08);
 
-  --font-display: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
-  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-display: var(--font-poppins), "Poppins", system-ui, sans-serif;
+  --font-body: var(--font-poppins), "Poppins", system-ui, sans-serif;
   color-scheme: light;
 }
 

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Inter } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
@@ -15,8 +15,8 @@ import "@/styles/pages.css";
 import "@/styles/pages-2.css";
 import "@/styles/globe.css";
 
-const montserrat = Montserrat({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-montserrat", display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+// Poppins for every text on the site (group decision, December 2026). latin-ext covers the language pages.
+const poppins = Poppins({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700", "800"], variable: "--font-poppins", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -36,7 +36,7 @@ export const viewport: Viewport = { themeColor: "#001f2e", width: "device-width"
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const searchIndex = buildSearchIndex();
   return (
-    <html lang="en-GB" className={`${montserrat.variable} ${inter.variable}`}>
+    <html lang="en-GB" className={poppins.variable}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationLd, websiteLd]) }} />
         <SmoothScroll />

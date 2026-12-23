@@ -11,15 +11,17 @@ import { Icon } from "@/components/ui/Icon";
 import { brands } from "@/data/registry";
 import { BrandLogo, hasBrandLogo } from "@/components/ui/BrandLogo";
 import { SITE } from "@/lib/utils";
+import { contactAlternates } from "@/data/locales";
 
 export const metadata: Metadata = pageMetadata(
   {
     title: "Contact us: offices in India and Europe",
     description:
-      "Contact Helios Solutions in Vadodara, Switzerland, Sweden or the Netherlands. One form for projects, proposals, partnerships and jobs. Reply in one working day.",
+      "Contact Helios Solutions in Vadodara, Switzerland, the Netherlands or the Nordics. One form for projects, proposals, partnerships and jobs. Reply in one working day.",
   },
   "/connect-with-us/",
 );
+metadata.alternates = { canonical: "/connect-with-us/", languages: contactAlternates };
 
 export default function ContactPage() {
   return (
@@ -30,7 +32,7 @@ export default function ContactPage() {
         crumbs={[{ label: "Contact" }]}
         eyebrow="Contact"
         title="How can we help?"
-        lead="One form for every Helios Solutions request. Pick what it is about and we route it to the right person in Vadodara, Switzerland, Sweden or the Netherlands. We reply within one working day."
+        lead="One form for every Helios Solutions request. Pick what it is about and we route it to the right person in Vadodara, Switzerland, the Netherlands or the Nordics. We reply within one working day."
       />
       <section className="section section--tight contact">
         <div className="container contact__grid">

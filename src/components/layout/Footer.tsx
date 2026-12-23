@@ -116,7 +116,7 @@ export function Footer() {
             <Logo />
             <p className="footer__tag">AI-ready software, data and engineering teams for European businesses. Since 2006.</p>
             <p className="footer__offices">
-              <Icon name="pin" size={16} /> Switzerland · Sweden · India · Netherlands
+              <Icon name="pin" size={16} /> India · Netherlands · Finland · Switzerland · USA
             </p>
             <a className="footer__mail" href="mailto:info@heliossolutions.co">
               info@heliossolutions.co <Icon name="arrowUpRight" size={16} />

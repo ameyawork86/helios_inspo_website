@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AnswerBlock } from "@/components/sections/AnswerBlock";
 import { pageMetadata } from "@/lib/seo";
+import { homeAlternates } from "@/data/locales";
 import { ServicesStack, type StackItem } from "@/components/sections/ServicesStack";
 import { ProcessStepper } from "@/components/sections/ProcessStepper";
 import { HoverSlider } from "@/components/sections/HoverSlider";
@@ -20,7 +21,7 @@ import { TestimonialGlobe } from "@/components/ui/testimonial-globe";
 import { groupOffices } from "@/data/company";
 
 // Home: the audit's target query is "custom software and AI development company".
-export const metadata: Metadata = pageMetadata(
+const homeMeta = pageMetadata(
   {
     title: "Software, AI and IT consulting company | Helios Solutions",
     absolute: true,
@@ -29,9 +30,10 @@ export const metadata: Metadata = pageMetadata(
   },
   "/",
 );
+export const metadata: Metadata = { ...homeMeta, alternates: { canonical: "/", languages: homeAlternates } };
 
 const intents = [
-  { title: "Add AI to a product or process", text: "LLM apps, RAG, AI agents", href: "/generative-ai/", icon: "spark" as const },
+  { title: "Add AI to a product or process", text: "AI audits, AI integration, custom AI and agents", href: "/ai-consulting/", icon: "spark" as const },
   { title: "Build or modernise software", text: "Products, web, mobile, legacy and cloud", href: "/software-product-engineering/", icon: "code" as const },
   { title: "Extend your team", text: "Engineers who work only for you", href: "/talent-on-demand/", icon: "users" as const },
 ];
@@ -46,11 +48,12 @@ const stats = [
 const stack: StackItem[] = [
   {
     title: "Generative & agentic AI",
-    text: "LLM applications, retrieval (RAG), AI agents and AI governance, built into the systems you already run.",
+    text: "AI consulting and audits, AI integration, LLM applications, retrieval (RAG) and AI agents, built into the systems you already run.",
     href: "/generative-ai/",
     cta: "Explore GenAI services",
     image: "ai-cubes",
     chips: [
+      { label: "AI consulting & audits", href: "/ai-consulting/" },
       { label: "LLM apps", href: "/generative-ai/" },
       { label: "Artificial intelligence", href: "/artificial-intelligence/" },
       { label: "AI governance", href: "/blog/topic/ai-governance/" },
@@ -121,8 +124,8 @@ export default function Home() {
           <SplitWords text={"Software and AI for\nEuropean businesses"} className="h-display hero__title" highlight={["AI"]} />
           <Reveal delay={0.45} y={16}>
             <p className="lead hero__lead">
-              Helios Solutions designs, builds and runs custom software, data platforms and generative AI. Engineering in Vadodara, India since 2006, with client
-              teams in Switzerland, Sweden and the Netherlands.
+              Helios Solutions designs, builds and runs custom software, data platforms and AI. Engineering in Vadodara, India since 2006, with
+              European clients since 2008 and group companies in the Netherlands, Finland, Switzerland and the United States.
             </p>
           </Reveal>
           <Reveal delay={0.6} y={16}>
@@ -199,12 +202,12 @@ export default function Home() {
       {/* ------------------------------------------------ Direct answer (AEO/GEO) */}
       <AnswerBlock
         q="What does Helios Solutions do?"
-        a="Helios Solutions is a software development company founded in 2006 in Vadodara, India. Its 200+ people design, build and run custom software, data platforms and generative AI for businesses in Europe and North America, from LLM apps and Power BI reporting to legacy modernisation, cloud migration and dedicated engineering teams."
+        a="Helios Solutions is a software development company founded in 2006 in Vadodara, India. Its 200+ people design, build and run custom software, data platforms and generative AI for businesses in Europe and North America, from AI consulting, AI integration and LLM apps to Power BI reporting, legacy modernisation, cloud migration and dedicated engineering teams."
         facts={[
           { label: "Founded", value: "2006, Vadodara, India" },
           { label: "Founder", value: "Jigar Shah" },
           { label: "People", value: "200+ across the group" },
-          { label: "Client teams", value: "Switzerland, Sweden, Netherlands" },
+          { label: "Group companies", value: "Netherlands, Finland, Switzerland, US" },
         ]}
       />
 

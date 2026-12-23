@@ -4,6 +4,7 @@ import { caseStudies } from "@/data/caseStudies";
 import { articles } from "@/data/articles";
 import { topics } from "@/data/topics";
 import { SITE } from "@/lib/utils";
+import { contactAlternates, homeAlternates, localeCodes, localePages } from "@/data/locales";
 
 export const dynamic = "force-static";
 
@@ -14,8 +15,18 @@ const STATIC = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${SITE.url}${p}`;
+  const langs = (map: Record<string, string>) => Object.fromEntries(Object.entries(map).map(([k, v]) => [k, u(v)]));
   return [
-    ...STATIC.map((p) => ({ url: u(p), changeFrequency: "monthly" as const, priority: p === "/" ? 1 : 0.7 })),
+    ...STATIC.map((p) => ({
+      url: u(p),
+      changeFrequency: "monthly" as const,
+      priority: p === "/" ? 1 : 0.7,
+      ...(p === "/" ? { alternates: { languages: langs(homeAlternates) } } : p === "/connect-with-us/" ? { alternates: { languages: langs(contactAlternates) } } : {}),
+    })),
+    ...localeCodes.flatMap((c) => [
+      { url: u(`/${c}/`), changeFrequency: "monthly" as const, priority: 0.8, alternates: { languages: langs(homeAlternates) } },
+      { url: u(localePages[c].contactPath), changeFrequency: "monthly" as const, priority: 0.6, alternates: { languages: langs(contactAlternates) } },
+    ]),
     ...allPages.map((p) => ({ url: u(`/${p.slug}/`), changeFrequency: "monthly" as const, priority: 0.9 })),
     ...caseStudies.map((c) => ({ url: u(`/casestudy/${c.slug}/`), changeFrequency: "yearly" as const, priority: 0.6 })),
     ...topics.map((t) => ({ url: u(`/blog/topic/${t.slug}/`), changeFrequency: "weekly" as const, priority: 0.6 })),

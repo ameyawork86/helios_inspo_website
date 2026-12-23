@@ -43,9 +43,8 @@ export const offices: Office[] = [
 
 /**
  * Where the group works from, for the office globe on the home page. Ordered east to west
- * so autoplay turns the globe the way it spins. Sweden and the Netherlands have no city
- * on file (offices above list none; the brand sites show none), so their pins sit on the
- * country / province and say so. [verify] before launch.
+ * so autoplay turns the globe the way it spins. Cities follow the group facts sheet
+ * (December 2026): Tampere for Nordic Helios, Nieuwegein for Helios Benelux.
  */
 export const groupOffices: GlobeTestimonial[] = [
   {
@@ -64,12 +63,12 @@ export const groupOffices: GlobeTestimonial[] = [
   {
     id: "sweden",
     name: "Nordic Helios",
-    role: "Nordic team",
-    quote: "Dedicated remote teams and tech consulting for Nordic companies, with a local contact in Sweden. English and Finnish.",
-    city: "Sweden",
-    country: "SE",
-    lat: 59.33,
-    lng: 18.07,
+    role: "Nordic office",
+    quote: "Dedicated remote teams, AI and tech consulting for companies in Finland, Sweden, Norway and Denmark, with a Nordic contact in Sweden.",
+    city: "Tampere",
+    country: "FI",
+    lat: 61.5,
+    lng: 23.76,
     image: "/brand/marks/nordic.png",
     imageFit: "logo",
     tone: 2,
@@ -91,11 +90,11 @@ export const groupOffices: GlobeTestimonial[] = [
     id: "netherlands",
     name: "Helios Benelux",
     role: "Joint venture, since 2022",
-    quote: "Hybrid IT teams for the Dutch market: a local lead in the Netherlands and a dedicated team in India. Dutch and English.",
-    city: "South Holland",
+    quote: "Hybrid IT teams for the Netherlands, Belgium and Luxembourg: a local lead in the Netherlands and a dedicated team in India. Dutch, English, French and German.",
+    city: "Nieuwegein",
     country: "NL",
-    lat: 52.02,
-    lng: 4.36,
+    lat: 52.03,
+    lng: 5.09,
     image: "/brand/marks/benelux.png",
     imageFit: "logo",
     tone: 4,
@@ -117,6 +116,7 @@ export const groupOffices: GlobeTestimonial[] = [
 
 export const milestones = [
   { year: "2006", text: "Jigar Shah founds Helios Solutions in Vadodara, India, as an IT consulting and outsourcing company." },
+  { year: "2008", text: "First European clients, in the Netherlands." },
   { year: "2010–11", text: "A strong front-end and UX team; first clients in Switzerland and Germany; 50+ people." },
   { year: "2014", text: "The team grows past 100 people." },
   { year: "2016", text: "Partnership with Marici in Seattle." },
